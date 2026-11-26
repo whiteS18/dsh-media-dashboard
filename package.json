@@ -1,0 +1,56 @@
+{
+  "name": "dsh-media-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A media production workbench for DSH: custom model configuration, project management, AI video breakdown to local Markdown, style skill distillation, script writing, shot breakdown, and visual asset creation.",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/storage.js",
+    "dist/prompts.js",
+    "dist/llm.js",
+    "dist/image-gen.js",
+    "dist/rpc.js",
+    "dist/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ./build.mjs",
+    "test": "node --test ./test/*.test.mjs",
+    "check": "node ./build.mjs && node --check ./dist/index.js && node --check ./dist/storage.js && node --check ./dist/prompts.js && node --check ./dist/llm.js && node --check ./dist/image-gen.js && node --check ./dist/rpc.js && node --check ./dist/client.js && node --test ./test/*.test.mjs && node ./test/verify.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

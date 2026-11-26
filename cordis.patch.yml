@@ -1,0 +1,11 @@
+[
+  {
+    "insert": [
+      {
+        "id": "dsh-media-dashboard:host",
+        "name": "dsh-media-dashboard",
+        "config": {}
+      }
+    ]
+  }
+]
