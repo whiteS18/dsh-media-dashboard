@@ -147,3 +147,54 @@ test('skills export to DSH global dir, scripts, storyboards, and assets with pat
     )
   })
 })
+
+test('deleteSkill cascades to exported DSH global SKILL.md unless still referenced by another project', async () => {
+  await withTempStorage(async ({ skillsExport, storage }) => {
+    const p1 = await storage.createProject({ name: '项目A' })
+    const p2 = await storage.createProject({ name: '项目B' })
+
+    // Exported skill owned only by p1 -> deleting removes local file, exported SKILL.md, and empty slug folder
+    const solo = await storage.saveSkill({
+      projectId: p1.id,
+      name: 'Solo Film Tone',
+      content: '---\nname: solo-film-tone\n---\n# Solo',
+      exportToDsh: true,
+    })
+    assert.ok((await stat(solo.filePath)).isFile())
+    assert.ok((await stat(solo.exportedPath)).isFile())
+
+    const delSolo = await storage.deleteSkill(p1.id, solo.id)
+    assert.equal(delSolo.deletedId, solo.id)
+    assert.equal(delSolo.deletedExportedPath, solo.exportedPath)
+    await assert.rejects(() => stat(solo.filePath))
+    await assert.rejects(() => stat(solo.exportedPath))
+    await assert.rejects(() => stat(path.join(skillsExport, 'solo-film-tone')))
+
+    const afterSolo = await storage.listSkills(p1.id)
+    assert.equal(afterSolo.items.length, 0)
+    assert.equal(afterSolo.globalItems.length, 0)
+
+    // Exported skill referenced by both p1 and p2 -> deleting in p1 keeps global SKILL.md until p2 deletes it too
+    const shared1 = await storage.saveSkill({
+      projectId: p1.id,
+      name: 'Shared Neon Style',
+      content: '---\nname: shared-neon-style\n---\n# Shared 1',
+      exportToDsh: true,
+    })
+    const shared2 = await storage.saveSkill({
+      projectId: p2.id,
+      name: 'Shared Neon Style',
+      content: '---\nname: shared-neon-style\n---\n# Shared 2',
+      exportToDsh: true,
+    })
+    assert.equal(shared1.exportedPath, shared2.exportedPath)
+
+    const del1 = await storage.deleteSkill(p1.id, shared1.id)
+    assert.equal(del1.deletedExportedPath, '')
+    assert.ok((await stat(shared2.exportedPath)).isFile())
+
+    const del2 = await storage.deleteSkill(p2.id, shared2.id)
+    assert.equal(del2.deletedExportedPath, shared2.exportedPath)
+    await assert.rejects(() => stat(shared2.exportedPath))
+  })
+})

@@ -172,3 +172,27 @@ test('callLlm supports openai-chat native video_url mode and third-party Gemini 
     await rm(dir, { recursive: true, force: true })
   }
 })
+
+test('callLlm translates Volcengine Ark ModelNotOpen error into an actionable hint', async () => {
+  await assert.rejects(
+    () => callLlm({
+      model: { baseUrl: 'https://ark.cn-beijing.volces.com/api/v3', modelName: 'doubao-seed-2-1-pro-260915', apiFormat: 'openai-chat' },
+      apiKey: 'ark-secret-key',
+      userPrompt: 'hi',
+      fetchImpl: async () => ({
+        ok: false,
+        status: 404,
+        async text() {
+          return JSON.stringify({ error: { code: 'ModelNotOpen', message: 'Your account 2108969756 has not activated the model doubao-seed-2-1-pro-260915. Please activate the model service in the Ark Console.' } })
+        },
+      }),
+    }),
+    (err) => {
+      assert.equal(err.message.includes('ark-secret-key'), false)
+      assert.ok(err.message.includes('has not activated the model'))
+      assert.ok(err.message.includes('火山方舟控制台开通该模型'))
+      assert.ok(err.message.includes('同一账号'))
+      return true
+    },
+  )
+})

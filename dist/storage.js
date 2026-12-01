@@ -739,11 +739,46 @@ export function createMediaStorage({
       err.code = 'not-found'
       throw err
     }
-    await writeFileAtomic(indexPath, JSON.stringify({ items: items.filter((item) => item.id !== skillId) }, null, 2))
+    const remaining = items.filter((item) => item.id !== skillId)
+    await writeFileAtomic(indexPath, JSON.stringify({ items: remaining }, null, 2))
     if (target.filePath && isInsideDirectory(target.filePath, dir)) {
       await unlink(target.filePath).catch(() => {})
     }
-    return { deletedId: skillId }
+    let deletedExportedPath = ''
+    if (target.exportedPath) {
+      const exportRoot = resolveSkillsExportDir()
+      const resolvedExportPath = path.resolve(target.exportedPath)
+      let sharedByOther = remaining.some((item) => item?.exportedPath && path.resolve(item.exportedPath) === resolvedExportPath)
+      if (!sharedByOther) {
+        const allProjects = await readProjectsIndex()
+        for (const otherProject of allProjects) {
+          if (!otherProject || otherProject.id === projectId) continue
+          const otherIndex = await readJsonSafe(path.join(projectDirOf(otherProject), 'skills.json'), { items: [] })
+          const otherItems = Array.isArray(otherIndex?.items) ? otherIndex.items : []
+          if (otherItems.some((item) => item?.exportedPath && path.resolve(item.exportedPath) === resolvedExportPath)) {
+            sharedByOther = true
+            break
+          }
+        }
+      }
+      if (!sharedByOther && path.basename(resolvedExportPath) === 'SKILL.md' && isInsideDirectory(resolvedExportPath, exportRoot)) {
+        const existed = await fileExists(resolvedExportPath)
+        await unlink(resolvedExportPath).catch(() => {})
+        if (existed) deletedExportedPath = resolvedExportPath
+        const exportSkillDir = path.dirname(resolvedExportPath)
+        if (exportSkillDir !== path.resolve(exportRoot) && isInsideDirectory(exportSkillDir, exportRoot)) {
+          try {
+            const entries = await readdir(exportSkillDir)
+            if (entries.length === 0) {
+              await rm(exportSkillDir, { recursive: true, force: true }).catch(() => {})
+            }
+          } catch {
+            // Directory already removed or unreadable.
+          }
+        }
+      }
+    }
+    return { deletedId: skillId, deletedExportedPath }
   }
 
   // ---- Scripts (Step 5) ----

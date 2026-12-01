@@ -215,3 +215,80 @@ test('uses DSH native Menu, Modal, and MarkdownText primitives when available', 
   })
   assert.equal(modalCalls.length, 1)
 })
+
+test('renders global background breakdown indicator and job queue in BreakdownTab', () => {
+  const { render } = createHarness()
+  const sampleJobs = [
+    {
+      id: 'job-1',
+      projectId: 'p1',
+      title: '第2集拉片',
+      modelName: 'Gemini Pro 拉片',
+      status: 'running',
+      stage: 'analyzing',
+      stageMessage: '正在等待 Gemini 返回拉片结果（后台运行中）…',
+      startedAt: new Date(Date.now() - 12000).toISOString(),
+      finishedAt: '',
+      result: null,
+      error: '',
+    },
+  ]
+  const withJobs = (activeTab) => ({
+    MediaWorkbenchPage: [
+      [activeTab, () => {}],
+      [{ loading: false, projects: [SAMPLE_PROJECT], defaultBreakdownDir: '~/dsh-media-workspace/breakdowns', error: '' }, () => {}],
+      ['p1', () => {}],
+      ['', () => {}],
+      ['', () => {}],
+      [{ scriptId: '', storyboardId: '' }, () => {}],
+      [sampleJobs, () => {}],
+    ],
+  })
+
+  // Even when user switched to Projects tab, header shows background breakdown indicator
+  const projWithBg = render(withJobs('projects'))
+  assert.ok(projWithBg.text.includes('后台拉片中 (1)'))
+
+  // On Breakdown tab, background task queue shows live stage & cancel action
+  const bdWithBg = render(withJobs('breakdown'))
+  assert.ok(bdWithBg.text.includes('后台拉片任务 (1)'))
+  assert.ok(bdWithBg.text.includes('第2集拉片'))
+  assert.ok(bdWithBg.text.includes('正在等待 Gemini 返回拉片结果（后台运行中）…'))
+  assert.ok(bdWithBg.text.includes('取消任务'))
+
+  // Mixed background jobs across style, script, storyboard, and assets
+  const multiJobs = [
+    { id: 'j-style', type: 'style', projectId: 'p1', title: '霓虹风格Skill', modelName: 'Gemini Pro 拉片', status: 'running', stageMessage: '正在提炼风格 Skill…', startedAt: new Date().toISOString() },
+    { id: 'j-script', type: 'script', projectId: 'p1', title: '雨夜列车剧本', modelName: 'Gemini Pro 拉片', status: 'running', stageMessage: '后台剧本创作已启动…', startedAt: new Date().toISOString() },
+    { id: 'j-sb', type: 'storyboard', projectId: 'p1', title: '雨夜列车 · 镜头拆分', modelName: 'Gemini Pro 拉片', status: 'running', stageMessage: '后台镜头拆分已启动…', startedAt: new Date().toISOString() },
+    { id: 'j-as', type: 'assets', projectId: 'p1', title: '批量资产出图（4 项）', modelName: 'GPT Image', status: 'running', stageMessage: '批量出图 (1/4)…', startedAt: new Date().toISOString() },
+  ]
+  const withMulti = (activeTab) => ({
+    MediaWorkbenchPage: [
+      [activeTab, () => {}],
+      [{ loading: false, projects: [SAMPLE_PROJECT], defaultBreakdownDir: '~/dsh-media-workspace/breakdowns', error: '' }, () => {}],
+      ['p1', () => {}],
+      ['', () => {}],
+      ['', () => {}],
+      [{ scriptId: '', storyboardId: '' }, () => {}],
+      [multiJobs, () => {}],
+    ],
+  })
+
+  const styleBg = render(withMulti('style'))
+  assert.ok(styleBg.text.includes('后台任务中 (4)'))
+  assert.ok(styleBg.text.includes('后台风格提炼任务 (1)'))
+  assert.ok(styleBg.text.includes('霓虹风格Skill'))
+
+  const scriptBg = render(withMulti('script'))
+  assert.ok(scriptBg.text.includes('后台剧本任务 (1)'))
+  assert.ok(scriptBg.text.includes('雨夜列车剧本'))
+
+  const sbBg = render(withMulti('storyboard'))
+  assert.ok(sbBg.text.includes('后台镜头拆分任务 (1)'))
+  assert.ok(sbBg.text.includes('雨夜列车 · 镜头拆分'))
+
+  const assetsBg = render(withMulti('assets'))
+  assert.ok(assetsBg.text.includes('后台资产任务 (1)'))
+  assert.ok(assetsBg.text.includes('批量资产出图（4 项）'))
+})

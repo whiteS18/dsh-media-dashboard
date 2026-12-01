@@ -68,6 +68,7 @@ window.__ModuleLoader__.load({
       modelsDesc: '支持自定义任意数量的文本、多模态（拉片）与图像生成模型。API Key 仅保存在本机凭据存储中，不会明文写入普通配置。',
       addModel: '新增模型',
       editModel: '编辑模型',
+      duplicateModel: '复制配置',
       modelDisplayName: '显示名称',
       modelDisplayNamePlaceholder: '例如：Gemini 2.5 Pro 拉片 / GPT-Image-1',
       modelBaseUrl: 'API URL (Base URL)',
@@ -116,10 +117,10 @@ window.__ModuleLoader__.load({
       pipelineOverview: '当前项目流水线进度',
       // Breakdown
       breakdownTitle: '视频拉片（生成本地 Markdown）',
-      breakdownDesc: '上传视频或指定本地路径，选择多模态模型自动拉片，并将结构化 Markdown 文档保存到可配置的本地路径。',
+      breakdownDesc: '上传一个或多个视频（每个视频生成一篇 MD）或指定本机路径，选择多模态模型自动拉片（同步分析叙事、逐镜分镜、视觉风格与影调），结果保存到可配置的本地路径。',
       videoSourceUpload: '上传视频文件',
       videoSourceLocal: '本机视频路径',
-      pickVideoFile: '选择视频文件（支持 MP4 / MOV / WebM）',
+      pickVideoFile: '选择视频文件（可多选，支持 MP4 / MOV / WebM）',
       localVideoPathPlaceholder: '输入本机绝对路径，例如：~/Movies/sample.mp4',
       videoInputMode: '视频输入模式',
       modeAuto: '自动（Gemini 原生视频 / OpenAI 自动抽帧）',
@@ -129,16 +130,48 @@ window.__ModuleLoader__.load({
       extractingFrames: '正在从视频提取关键帧…',
       uploadingVideo: '正在上传视频至本机服务…',
       analyzingVideo: '正在调用模型拉片，请稍候…',
+      submittingBreakdown: '正在准备视频并提交后台…',
+      breakdownSubmittedNotice: '已转入后台拉片，可自由切换页面或继续提交其他视频。',
+      breakdownJobsTitle: '后台拉片任务',
+      breakdownRunningBadge: '后台拉片中',
+      bgTasksRunningBadge: '后台任务中',
+      styleRunningBadge: '后台提炼中',
+      scriptRunningBadge: '后台写剧本中',
+      storyboardRunningBadge: '后台拆镜中',
+      assetsRunningBadge: '后台资产任务中',
+      styleJobsTitle: '后台风格提炼任务',
+      scriptJobsTitle: '后台剧本任务',
+      storyboardJobsTitle: '后台镜头拆分任务',
+      assetsJobsTitle: '后台资产任务',
+      styleSubmittedNotice: '已转入后台提炼风格 Skill，可自由切换页面或继续其他操作。',
+      scriptSubmittedNotice: '已转入后台创作剧本，可自由切换页面或继续其他操作。',
+      reviseSubmittedNotice: '已转入后台润色修改剧本，可自由切换页面。',
+      storyboardSubmittedNotice: '已转入后台拆分镜头，可自由切换页面或继续其他操作。',
+      extractAssetsSubmittedNotice: '已转入后台提取美术资产，可自由切换页面。',
+      genImageSubmittedNotice: '已转入后台出图，生成完成后将自动显示在画廊中。',
+      batchGenSubmittedNotice: '批量出图已转入后台执行，每完成一张会自动刷新展示。',
+      submittingTask: '正在提交后台…',
+      jobRunningBg: '后台生成中…',
+      jobRunning: '后台执行中',
+      jobCompleted: '已完成',
+      jobFailed: '失败',
+      jobCancelled: '已取消',
+      jobCancel: '取消任务',
+      jobDismiss: '移除',
+      jobClearFinished: '清空已结束',
+      jobViewResult: '查看文档',
+      jobElapsed: '已耗时',
       breakdownPreset: '拉片模板',
       breakdownOutputDir: 'MD 本地保存目录（可配置）',
       breakdownFileName: '自定义文件名（可选）',
       breakdownFileNamePlaceholder: '留空将按时间与视频名自动生成 .md',
       breakdownCustomPrompt: '补充拉片要求（可选）',
-      breakdownCustomPromptPlaceholder: '例如：重点拆解前 15 秒钩子设计、转场手法与灯光色温…',
-      startBreakdown: '开始拉片并保存 MD',
+      breakdownCustomPromptPlaceholder: '例如：重点拆解前 15 秒钩子设计、转场手法、画面风格与影调光比…',
+      startBreakdown: '开始拉片（后台执行）',
       importMarkdown: '导入已有 MD',
       breakdownListTitle: '已保存拉片文档',
       breakdownEmpty: '当前项目暂无拉片文档。上传视频开始拉片，或导入本地 MD 文档。',
+      breakdownBatchPartial: '批量拉片部分完成',
       savedLocalPath: '本地保存路径',
       nextToStyle: '前往风格提炼 →',
       // Style Skill
@@ -172,7 +205,10 @@ window.__ModuleLoader__.load({
       scriptConceptLabel: '核心构思 / 故事创意',
       scriptConceptPlaceholder: '描述你的故事灵感、核心冲突、主角目标、反转设定或情绪主题…',
       scriptDurationLabel: '目标时长 / 篇幅',
-      scriptDurationPlaceholder: '例如：90秒爆款短剧 / 3分钟微电影',
+      scriptDurationPlaceholder: '例如：单集2分钟短剧 / 共8集、每集1.5分钟 / 3分钟微电影',
+      scriptModeAuto: '简易模式（AI 全自动）',
+      scriptModeCustom: '高级模式（自定义构思）',
+      scriptAutoHint: '由风格 Skill 自动决定剧名、集数、每集时长与故事构思',
       scriptCharsHintLabel: '主要角色提示（可选）',
       scriptCharsHintPlaceholder: '例如：女主林知夏（冷静法医）、男主周沉（落魄摄影师）…',
       scriptExtraLabel: '额外要求（可选）',
@@ -284,6 +320,7 @@ window.__ModuleLoader__.load({
       modelsDesc: 'Configure unlimited custom text, multimodal (video breakdown), and image models. API keys stay securely in local credential storage.',
       addModel: 'Add Model',
       editModel: 'Edit Model',
+      duplicateModel: 'Duplicate',
       modelDisplayName: 'Display Name',
       modelDisplayNamePlaceholder: 'e.g. Gemini 2.5 Pro / GPT-Image-1',
       modelBaseUrl: 'API Base URL',
@@ -330,10 +367,10 @@ window.__ModuleLoader__.load({
       projectDeleteFiles: 'Also delete local project folder',
       pipelineOverview: 'Current Project Pipeline',
       breakdownTitle: 'Video Breakdown (Save Local Markdown)',
-      breakdownDesc: 'Upload a video or provide a local path, pick a model to break down shots, and save the Markdown document to your configured local folder.',
+      breakdownDesc: 'Upload one or more videos (one Markdown doc per video) or provide a local path, pick a model to break down shots alongside visual style and lighting tone, and save results to your configured local folder.',
       videoSourceUpload: 'Upload Video',
       videoSourceLocal: 'Local Video Path',
-      pickVideoFile: 'Choose video file (MP4 / MOV / WebM)',
+      pickVideoFile: 'Choose video files (multi-select, MP4 / MOV / WebM)',
       localVideoPathPlaceholder: 'Absolute local path, e.g. ~/Movies/sample.mp4',
       videoInputMode: 'Video Input Mode',
       modeAuto: 'Auto (Gemini native video / OpenAI browser keyframes)',
@@ -343,16 +380,48 @@ window.__ModuleLoader__.load({
       extractingFrames: 'Extracting keyframes from video…',
       uploadingVideo: 'Uploading video to local host…',
       analyzingVideo: 'Running AI video breakdown…',
+      submittingBreakdown: 'Preparing video for background job…',
+      breakdownSubmittedNotice: 'Submitted to background. You can freely switch tabs or queue another video.',
+      breakdownJobsTitle: 'Background Breakdown Tasks',
+      breakdownRunningBadge: 'Breakdown running',
+      bgTasksRunningBadge: 'Background tasks',
+      styleRunningBadge: 'Style distilling',
+      scriptRunningBadge: 'Script running',
+      storyboardRunningBadge: 'Shots running',
+      assetsRunningBadge: 'Assets running',
+      styleJobsTitle: 'Background Style Tasks',
+      scriptJobsTitle: 'Background Script Tasks',
+      storyboardJobsTitle: 'Background Shot Tasks',
+      assetsJobsTitle: 'Background Asset Tasks',
+      styleSubmittedNotice: 'Style distillation started in background. You can freely switch tabs.',
+      scriptSubmittedNotice: 'Script generation started in background. You can freely switch tabs.',
+      reviseSubmittedNotice: 'Script revision started in background. You can freely switch tabs.',
+      storyboardSubmittedNotice: 'Shot breakdown started in background. You can freely switch tabs.',
+      extractAssetsSubmittedNotice: 'Asset extraction started in background. You can freely switch tabs.',
+      genImageSubmittedNotice: 'Image generation started in background and will appear automatically.',
+      batchGenSubmittedNotice: 'Batch image generation started in background; images appear as each finishes.',
+      submittingTask: 'Submitting…',
+      jobRunningBg: 'Generating in bg…',
+      jobRunning: 'Running',
+      jobCompleted: 'Completed',
+      jobFailed: 'Failed',
+      jobCancelled: 'Cancelled',
+      jobCancel: 'Cancel',
+      jobDismiss: 'Dismiss',
+      jobClearFinished: 'Clear finished',
+      jobViewResult: 'View Doc',
+      jobElapsed: 'Elapsed',
       breakdownPreset: 'Breakdown Preset',
       breakdownOutputDir: 'Local Save Directory (Configurable)',
       breakdownFileName: 'Custom Filename (optional)',
       breakdownFileNamePlaceholder: 'Auto-generated .md if blank',
       breakdownCustomPrompt: 'Extra Instructions (optional)',
-      breakdownCustomPromptPlaceholder: 'Focus on hook pacing, lighting, transitions…',
-      startBreakdown: 'Run Breakdown & Save MD',
+      breakdownCustomPromptPlaceholder: 'Focus on hook pacing, visual style, lighting tone & contrast, transitions…',
+      startBreakdown: 'Run Breakdown (Background)',
       importMarkdown: 'Import MD',
       breakdownListTitle: 'Saved Breakdowns',
       breakdownEmpty: 'No breakdowns yet. Upload a video or import an existing Markdown file.',
+      breakdownBatchPartial: 'Batch breakdown partially completed',
       savedLocalPath: 'Saved Path',
       nextToStyle: 'Go to Style Distillation →',
       styleTitle: 'Style Distillation & Skill Builder',
@@ -384,7 +453,10 @@ window.__ModuleLoader__.load({
       scriptConceptLabel: 'Story Concept / Premise',
       scriptConceptPlaceholder: 'Describe your idea, characters, conflict, twists…',
       scriptDurationLabel: 'Target Duration',
-      scriptDurationPlaceholder: 'e.g. 90s vertical drama / 3-min short film',
+      scriptDurationPlaceholder: 'e.g. single 2-min episode / 8 eps × 1.5 min / 3-min short film',
+      scriptModeAuto: 'Simple (AI Auto)',
+      scriptModeCustom: 'Advanced (Custom)',
+      scriptAutoHint: 'Style Skill decides title, episode count, per-episode duration and story',
       scriptCharsHintLabel: 'Character Hints (optional)',
       scriptCharsHintPlaceholder: 'Brief notes on key characters…',
       scriptExtraLabel: 'Extra Requirements (optional)',
@@ -470,6 +542,7 @@ window.__ModuleLoader__.load({
       { label: 'Gemini 原生', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', apiFormat: 'gemini', role: 'multimodal', modelName: 'gemini-2.5-pro' },
       { label: 'OpenAI 兼容', baseUrl: 'https://api.openai.com/v1', apiFormat: 'openai-chat', role: 'multimodal', modelName: 'gpt-4o' },
       { label: 'DeepSeek', baseUrl: 'https://api.deepseek.com/v1', apiFormat: 'openai-chat', role: 'text', modelName: 'deepseek-chat' },
+      { label: '火山方舟', baseUrl: 'https://ark.cn-beijing.volces.com/api/v3', apiFormat: 'openai-chat', role: 'multimodal', modelName: 'doubao-seed-2-1-turbo-260628' },
       { label: 'Anthropic', baseUrl: 'https://api.anthropic.com/v1', apiFormat: 'anthropic', role: 'text', modelName: 'claude-sonnet-4-5' },
       { label: 'OpenAI 生图', baseUrl: 'https://api.openai.com/v1', apiFormat: 'openai-images', role: 'image', modelName: 'gpt-image-1' },
       { label: 'Gemini 生图', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', apiFormat: 'gemini-image', role: 'image', modelName: 'gemini-2.5-flash-image-preview' },
@@ -682,6 +755,94 @@ window.__ModuleLoader__.load({
       const m = Math.floor(s / 60)
       const r = s % 60
       return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`
+    }
+
+    function formatElapsed(startedAt, finishedAt, nowMs = Date.now()) {
+      const start = startedAt ? Date.parse(startedAt) : NaN
+      if (Number.isNaN(start)) return '00:00'
+      const end = finishedAt ? Date.parse(finishedAt) : nowMs
+      const sec = Math.max(0, Math.floor(((Number.isNaN(end) ? nowMs : end) - start) / 1000))
+      return formatDuration(sec)
+    }
+
+    function BackgroundJobsPanel({
+      t,
+      title,
+      jobs = [],
+      nowTs = Date.now(),
+      onCancelJob,
+      onDismissJob,
+      onClearFinished,
+      onViewResult,
+    }) {
+      if (!Array.isArray(jobs) || jobs.length === 0) return null
+      const hasFinished = jobs.some((j) => j.status !== 'running')
+      const statusLabel = (status) => {
+        if (status === 'running') return t('jobRunning')
+        if (status === 'completed') return t('jobCompleted')
+        if (status === 'failed') return t('jobFailed')
+        return t('jobCancelled')
+      }
+
+      return h('div', { className: `${CN}__panel` },
+        h('div', { className: `${CN}__rowBetween` },
+          h('h3', { className: `${CN}__panelTitle` }, `${title} (${jobs.length})`),
+          hasFinished && typeof onClearFinished === 'function' && h('button', {
+            type: 'button',
+            className: `${CN}__button ${CN}__buttonSm`,
+            onClick: onClearFinished,
+          }, t('jobClearFinished')),
+        ),
+        h('div', { className: `${CN}__jobList` }, jobs.map((job) => {
+          const isRunning = job.status === 'running'
+          const badgeClass = isRunning
+            ? `${CN}__badge ${CN}__badgeActive`
+            : job.status === 'completed'
+              ? `${CN}__badge ${CN}__badgeDone`
+              : job.status === 'failed'
+                ? `${CN}__badge ${CN}__badgeError`
+                : `${CN}__badge`
+          const canView = job.status === 'completed'
+            && typeof onViewResult === 'function'
+            && Boolean(job.result?.id || job.result?.assetId)
+          return h('div', { key: job.id, className: `${CN}__jobRow ${isRunning ? 'is-running' : ''}` },
+            h('div', { className: `${CN}__jobMain` },
+              h('div', { className: `${CN}__cardTitleRow` },
+                isRunning && h('span', { className: `${CN}__pulseDot`, 'aria-hidden': true }),
+                h('strong', { className: `${CN}__cardTitle` }, job.title || job.videoName || title),
+                h('span', { className: badgeClass }, statusLabel(job.status)),
+                job.modelName && h('span', { className: `${CN}__badge` }, job.modelName),
+                job.meta?.skillName && h('span', { className: `${CN}__badge ${CN}__badgeActive}` }, `风格：${job.meta.skillName}`),
+              ),
+              h('div', { className: `${CN}__jobMeta` },
+                h('span', null, job.stageMessage || (isRunning ? t('jobRunningBg') : '')),
+                h('span', null, `${t('jobElapsed')} ${formatElapsed(job.startedAt || job.createdAt, job.finishedAt, nowTs)}`),
+              ),
+              job.error && h('p', { className: `${CN}__error`, role: 'alert' }, job.error),
+              job.result?.filePath && h('div', { className: `${CN}__pathRow` },
+                h('code', { className: `${CN}__pathCode` }, job.result.filePath),
+              ),
+            ),
+            h('div', { className: `${CN}__rowActions` },
+              isRunning && typeof onCancelJob === 'function' && h('button', {
+                type: 'button',
+                className: `${CN}__button ${CN}__buttonSm ${CN}__buttonDangerGhost`,
+                onClick: () => onCancelJob(job.id),
+              }, t('jobCancel')),
+              canView && h('button', {
+                type: 'button',
+                className: `${CN}__button ${CN}__buttonSm ${CN}__buttonPrimary`,
+                onClick: () => onViewResult(job),
+              }, t('jobViewResult')),
+              !isRunning && typeof onDismissJob === 'function' && h('button', {
+                type: 'button',
+                className: `${CN}__button ${CN}__buttonSm`,
+                onClick: () => onDismissJob(job.id),
+              }, t('jobDismiss')),
+            ),
+          )
+        })),
+      )
     }
 
     function copyText(text) {
@@ -1120,6 +1281,42 @@ window.__ModuleLoader__.load({
         })()
       }
 
+      const duplicateModel = (m) => {
+        if (busy || !canWrite || !m) return
+        setBusy(true)
+        setError('')
+        const newId = createClientId()
+        void (async () => {
+          try {
+            // API keys are write-only on the wire, so the Host copies the secret
+            // between credential refs; the browser never sees the value.
+            let keyCopied = false
+            if (m.hasApiKey === true && rpc) {
+              const res = await callRpc(rpc, 'copyModelApiKey', {
+                sourceModelId: m.id,
+                targetModelId: newId,
+              }).catch(() => null)
+              keyCopied = res?.copied === true
+            }
+            const latest = form.getSnapshot()
+            const current = Array.isArray(latest.value?.models) ? latest.value.models : []
+            const baseName = String(m.name || m.modelName || '').trim() || 'model'
+            let copyName = `${baseName} 副本`
+            let suffix = 2
+            while (current.some((item) => item.name === copyName)) {
+              copyName = `${baseName} 副本 ${suffix++}`
+            }
+            const entry = { ...m, id: newId, name: copyName, hasApiKey: keyCopied }
+            const accepted = await form.mutate([{ op: 'set', path: ['models'], value: [...current, entry] }], latest.revision)
+            if (!accepted) throw new Error('模型配置保存被拒绝，请重试。')
+          } catch (err) {
+            setError(err instanceof Error ? err.message : String(err))
+          } finally {
+            setBusy(false)
+          }
+        })()
+      }
+
       const runTestModel = (m) => {
         setTestStates((prev) => ({ ...prev, [m.id]: { status: 'loading', message: t('modelTesting') } }))
         void callRpc(rpc, 'testModel', { modelId: m.id })
@@ -1204,6 +1401,11 @@ window.__ModuleLoader__.load({
                         disabled: !canWrite || busy,
                         onClick: () => openEdit(m),
                       }, t('edit')),
+                      h('button', {
+                        type: 'button', className: `${CN}__button ${CN}__buttonSm`,
+                        disabled: !canWrite || busy,
+                        onClick: () => duplicateModel(m),
+                      }, t('duplicateModel')),
                       h('button', {
                         type: 'button', className: `${CN}__button ${CN}__buttonSm ${CN}__buttonDangerGhost`,
                         disabled: !canWrite || busy,
@@ -1551,11 +1753,27 @@ window.__ModuleLoader__.load({
     // =========================================================================
     // TAB 3: VIDEO BREAKDOWN (拉片)
     // =========================================================================
-    function BreakdownTab({ t, rpc, models, activeProject, onGoProjects, onGoModels, onNextToStyle, onCountsChanged }) {
+    function BreakdownTab({
+      t,
+      rpc,
+      models,
+      activeProject,
+      breakdownJobs = [],
+      breakdownRevision = 0,
+      nowTs = Date.now(),
+      onJobStarted,
+      onCancelJob,
+      onDismissJob,
+      onClearFinishedJobs,
+      onGoProjects,
+      onGoModels,
+      onNextToStyle,
+      onCountsChanged,
+    }) {
       const [items, setItems] = React.useState([])
       const [selectedId, setSelectedId] = React.useState('')
       const [sourceMode, setSourceMode] = React.useState('upload') // 'upload' | 'local'
-      const [videoFile, setVideoFile] = React.useState(null)
+      const [videoFiles, setVideoFiles] = React.useState([])
       const [videoPreviewUrl, setVideoPreviewUrl] = React.useState('')
       const [localVideoPath, setLocalVideoPath] = React.useState('')
       const [modelId, setModelId] = React.useState('')
@@ -1565,15 +1783,28 @@ window.__ModuleLoader__.load({
       const [outputDir, setOutputDir] = React.useState('')
       const [fileName, setFileName] = React.useState('')
       const [customInstructions, setCustomInstructions] = React.useState('')
-      const [running, setRunning] = React.useState(false)
+      const [submitting, setSubmitting] = React.useState(false)
       const [stageMsg, setStageMsg] = React.useState('')
       const [progress, setProgress] = React.useState(0)
       const [error, setError] = React.useState('')
+      const [submitNotice, setSubmitNotice] = React.useState('')
       const [editMode, setEditMode] = React.useState(false)
       const [draftContent, setDraftContent] = React.useState('')
       const [saveNotice, setSaveNotice] = React.useState('')
       const [copiedPath, setCopiedPath] = React.useState('')
       const abortRef = React.useRef(null)
+
+      const loadBreakdowns = React.useCallback(() => {
+        if (!activeProject?.id) return
+        void callRpc(rpc, 'listBreakdowns', { projectId: activeProject.id })
+          .then((res) => {
+            const list = res.items || []
+            setItems(list)
+            if (res.defaultOutputDir) setOutputDir((prev) => prev || res.defaultOutputDir)
+            setSelectedId((prev) => (list.some((x) => x.id === prev) ? prev : (list[0]?.id || '')))
+          })
+          .catch((err) => setError(formatErrorMessage(t, err)))
+      }, [rpc, activeProject?.id, t])
 
       React.useEffect(() => {
         if (!activeProject?.id) return
@@ -1583,21 +1814,25 @@ window.__ModuleLoader__.load({
           || models[0]?.id
           || ''
         setModelId((prev) => (models.some((m) => m.id === prev) ? prev : preferred))
-        void callRpc(rpc, 'listBreakdowns', { projectId: activeProject.id })
-          .then((res) => {
-            const list = res.items || []
-            setItems(list)
-            if (res.defaultOutputDir) setOutputDir((prev) => prev || res.defaultOutputDir)
-            setSelectedId((prev) => (list.some((x) => x.id === prev) ? prev : (list[0]?.id || '')))
-          })
-          .catch((err) => setError(formatErrorMessage(t, err)))
-      }, [rpc, activeProject?.id, models, t])
+        loadBreakdowns()
+      }, [activeProject?.id, activeProject?.resolvedBreakdownDir, activeProject?.breakdownOutputDir, activeProject?.defaultModels?.breakdown, models, loadBreakdowns])
+
+      React.useEffect(() => {
+        if (breakdownRevision > 0) loadBreakdowns()
+      }, [breakdownRevision, loadBreakdowns])
+
+      React.useEffect(() => {
+        if (videoFiles.length !== 1 || typeof URL === 'undefined' || !URL.createObjectURL) {
+          setVideoPreviewUrl('')
+          return undefined
+        }
+        const url = URL.createObjectURL(videoFiles[0])
+        setVideoPreviewUrl(url)
+        return () => URL.revokeObjectURL(url)
+      }, [videoFiles])
 
       React.useEffect(() => () => {
-        if (videoPreviewUrl && typeof URL !== 'undefined') URL.revokeObjectURL(videoPreviewUrl)
-      }, [videoPreviewUrl])
-
-      React.useEffect(() => () => {
+        // Only aborts in-flight browser upload/keyframe extraction; Host background jobs keep running.
         abortRef.current?.abort()
       }, [])
 
@@ -1606,14 +1841,35 @@ window.__ModuleLoader__.load({
       const activeItem = items.find((x) => x.id === selectedId) || items[0] || null
       const selectedModel = models.find((m) => m.id === modelId) || null
       const modelOptions = modelOptionsFor(models, ['multimodal', 'text'])
+      const projectJobs = Array.isArray(breakdownJobs)
+        ? breakdownJobs.filter((j) => j.projectId === activeProject.id && (!j.type || j.type === 'breakdown'))
+        : []
+      const isBatchUpload = sourceMode === 'upload' && videoFiles.length > 1
 
       const onPickVideo = (event) => {
-        const file = event.target.files?.[0]
-        if (!file) return
-        if (videoPreviewUrl && typeof URL !== 'undefined') URL.revokeObjectURL(videoPreviewUrl)
-        setVideoFile(file)
-        setVideoPreviewUrl(typeof URL !== 'undefined' && URL.createObjectURL ? URL.createObjectURL(file) : '')
+        const picked = Array.from(event.target.files || [])
+        event.target.value = ''
+        if (picked.length === 0) return
+        setVideoFiles((prev) => {
+          const seen = new Set(prev.map((f) => `${f.name}|${f.size}|${f.lastModified}`))
+          const next = [...prev]
+          for (const f of picked) {
+            const key = `${f.name}|${f.size}|${f.lastModified}`
+            if (!seen.has(key)) {
+              seen.add(key)
+              next.push(f)
+            }
+          }
+          return next
+        })
         setError('')
+        setSubmitNotice('')
+      }
+
+      const removeVideoFile = (index) => {
+        setVideoFiles((prev) => prev.filter((_, i) => i !== index))
+        setError('')
+        setSubmitNotice('')
       }
 
       const onImportMd = (event) => {
@@ -1636,76 +1892,118 @@ window.__ModuleLoader__.load({
       }
 
       const startBreakdown = () => {
-        if (running) return
+        if (submitting) return
         if (!selectedModel) { setError(t('noModelsHint')); return }
-        if (sourceMode === 'upload' && !videoFile) { setError('请先选择要上传的视频文件。'); return }
+        const isBatch = isBatchUpload
+        if (sourceMode === 'upload' && videoFiles.length === 0) { setError('请先选择要上传的视频文件。'); return }
         if (sourceMode === 'local' && !localVideoPath.trim()) { setError('请先填写本机视频路径。'); return }
 
         const controller = new AbortController()
         abortRef.current = controller
-        setRunning(true)
+        setSubmitting(true)
         setError('')
+        setSubmitNotice('')
         setProgress(0)
 
         void (async () => {
+          const isGemini = selectedModel.apiFormat === 'gemini' || selectedModel.apiFormat === 'gemini-image'
+          const needsBrowserFrames = sourceMode === 'upload'
+            && (videoInputMode === 'keyframes' || (videoInputMode === 'auto' && !isGemini))
+          const needsRawUpload = sourceMode === 'upload'
+            && (videoInputMode === 'native-video' || (videoInputMode === 'auto' && isGemini))
+          const jobs = sourceMode === 'upload' ? videoFiles : [null]
+          const failures = []
+          let startedCount = 0
+
           try {
-            let uploadId = ''
-            let frames = []
-            let durationSec = 0
-            let videoName = ''
+            for (let i = 0; i < jobs.length; i += 1) {
+              if (controller.signal.aborted) break
+              const file = jobs[i]
+              const tag = jobs.length > 1 ? `[${i + 1}/${jobs.length}] ` : ''
+              const jobLabel = file ? file.name : localVideoPath.trim()
+              try {
+                let uploadId = ''
+                let frames = []
+                let durationSec = 0
+                const videoName = file ? file.name : ''
 
-            const isGemini = selectedModel.apiFormat === 'gemini' || selectedModel.apiFormat === 'gemini-image'
-            const needsBrowserFrames = sourceMode === 'upload'
-              && (videoInputMode === 'keyframes' || (videoInputMode === 'auto' && !isGemini))
-            const needsRawUpload = sourceMode === 'upload'
-              && (videoInputMode === 'native-video' || (videoInputMode === 'auto' && isGemini))
+                if (file) {
+                  if (needsBrowserFrames) {
+                    setStageMsg(`${tag}${t('extractingFrames')}`)
+                    const extracted = await extractBrowserKeyframes(file, Number(keyframeCount) || 12, (p) => setProgress(p))
+                    frames = extracted.frames
+                    durationSec = extracted.durationSec
+                  }
+                  if (needsRawUpload || frames.length === 0) {
+                    setStageMsg(`${tag}${t('uploadingVideo')}`)
+                    setProgress(0)
+                    const uploaded = await uploadVideoChunked(rpc, activeProject.id, file, controller.signal, (p) => setProgress(p))
+                    uploadId = uploaded.uploadId
+                  }
+                }
 
-            if (sourceMode === 'upload' && videoFile) {
-              videoName = videoFile.name
-              if (needsBrowserFrames) {
-                setStageMsg(t('extractingFrames'))
-                const extracted = await extractBrowserKeyframes(videoFile, Number(keyframeCount) || 12, (p) => setProgress(p))
-                frames = extracted.frames
-                durationSec = extracted.durationSec
-              }
-              if (needsRawUpload || frames.length === 0) {
-                setStageMsg(t('uploadingVideo'))
-                setProgress(0)
-                const uploaded = await uploadVideoChunked(rpc, activeProject.id, videoFile, controller.signal, (p) => setProgress(p))
-                uploadId = uploaded.uploadId
+                setStageMsg(`${tag}${t('submittingBreakdown')}`)
+                setProgress(100)
+                const job = await callRpc(rpc, 'startBreakdownJob', {
+                  projectId: activeProject.id,
+                  modelId: selectedModel.id,
+                  uploadId,
+                  localVideoPath: sourceMode === 'local' ? localVideoPath.trim() : '',
+                  videoName,
+                  durationSec,
+                  preset,
+                  videoInputMode,
+                  frames,
+                  outputDir: outputDir.trim(),
+                  fileName: isBatch ? '' : fileName.trim(),
+                  customInstructions: customInstructions.trim(),
+                }, controller.signal)
+
+                startedCount += 1
+                if (typeof onJobStarted === 'function') onJobStarted(job)
+              } catch (err) {
+                if (controller.signal.aborted) break
+                failures.push(`${jobLabel}（${formatErrorMessage(t, err)}）`)
               }
             }
 
-            setStageMsg(t('analyzingVideo'))
-            setProgress(100)
-            const saved = await callRpc(rpc, 'breakdownVideo', {
-              projectId: activeProject.id,
-              modelId: selectedModel.id,
-              uploadId,
-              localVideoPath: sourceMode === 'local' ? localVideoPath.trim() : '',
-              videoName,
-              durationSec,
-              preset,
-              videoInputMode,
-              frames,
-              outputDir: outputDir.trim(),
-              fileName: fileName.trim(),
-              customInstructions: customInstructions.trim(),
-            }, controller.signal)
-
-            setItems((prev) => [saved, ...prev.filter((x) => x.id !== saved.id)])
-            setSelectedId(saved.id)
-            setEditMode(false)
-            setFileName('')
-            onCountsChanged()
+            if (startedCount > 0) {
+              if (!isBatch) setFileName('')
+              setSubmitNotice(jobs.length > 1
+                ? `${t('breakdownSubmittedNotice')}（${startedCount}/${jobs.length}）`
+                : t('breakdownSubmittedNotice'))
+            }
+            if (failures.length > 0) {
+              setError(`${t('breakdownBatchPartial')}：${failures.join('；')}`)
+            }
           } catch (err) {
             if (!controller.signal.aborted) setError(formatErrorMessage(t, err))
           } finally {
-            setRunning(false)
+            setSubmitting(false)
             setStageMsg('')
             abortRef.current = null
           }
         })()
+      }
+
+      const viewJobResult = (job) => {
+        const resultId = job?.result?.id
+        if (!resultId) return
+        if (items.some((x) => x.id === resultId)) {
+          setSelectedId(resultId)
+          setEditMode(false)
+          setSaveNotice('')
+          return
+        }
+        void callRpc(rpc, 'listBreakdowns', { projectId: activeProject.id })
+          .then((res) => {
+            const list = res.items || []
+            setItems(list)
+            setSelectedId(resultId)
+            setEditMode(false)
+            setSaveNotice('')
+          })
+          .catch((err) => setError(formatErrorMessage(t, err)))
       }
 
       const saveEditedMd = () => {
@@ -1768,31 +2066,42 @@ window.__ModuleLoader__.load({
           sourceMode === 'upload'
             ? h('div', { className: `${CN}__uploadRow` },
                 h('label', { className: `${CN}__uploadBox` },
-                  h('input', { type: 'file', accept: 'video/*', onChange: onPickVideo, disabled: running }),
-                  h('strong', null, videoFile ? `${videoFile.name} (${(videoFile.size / 1024 / 1024).toFixed(2)} MB)` : t('pickVideoFile')),
-                  h('span', { className: `${CN}__hint` }, '支持大视频分片上传与浏览器零依赖自动抽帧'),
+                  h('input', { type: 'file', accept: 'video/*', multiple: true, onChange: onPickVideo, disabled: submitting }),
+                  h('strong', null, videoFiles.length === 0
+                    ? t('pickVideoFile')
+                    : videoFiles.length === 1
+                      ? `${videoFiles[0].name} (${(videoFiles[0].size / 1024 / 1024).toFixed(2)} MB)`
+                      : `${videoFiles.length} 个视频文件`),
+                  h('span', { className: `${CN}__hint` }, '支持多选视频 · 分片上传 · 浏览器零依赖自动抽帧，提交后自动转入后台拉片'),
                 ),
                 videoPreviewUrl && h('video', { className: `${CN}__videoPreview`, src: videoPreviewUrl, controls: true }),
               )
             : h('div', { className: `${CN}__field` },
                 h('label', null, t('videoSourceLocal')),
-                h('input', { type: 'text', value: localVideoPath, disabled: running, placeholder: t('localVideoPathPlaceholder'), onChange: (e) => setLocalVideoPath(e.target.value) }),
+                h('input', { type: 'text', value: localVideoPath, disabled: submitting, placeholder: t('localVideoPathPlaceholder'), onChange: (e) => setLocalVideoPath(e.target.value) }),
               ),
+          isBatchUpload && h('div', { className: `${CN}__chips` },
+            videoFiles.map((f, i) => h('span', {
+              key: `${f.name}-${f.size}-${f.lastModified}`,
+              className: `${CN}__chipRemovable`,
+            },
+              h('span', null, `${f.name} (${(f.size / 1024 / 1024).toFixed(1)} MB)`),
+              h('button', { type: 'button', disabled: submitting, onClick: () => removeVideoFile(i) }, '×')))),
           h('div', { className: `${CN}__formGrid3` },
             h('div', { className: `${CN}__field` },
               h('label', null, t('selectModel')),
-              h(NativeSelect, { className: `${CN}__fullSelect`, value: modelId, options: modelOptions, disabled: running, ariaLabel: t('selectModel'), onChange: setModelId }),
+              h(NativeSelect, { className: `${CN}__fullSelect`, value: modelId, options: modelOptions, disabled: submitting, ariaLabel: t('selectModel'), onChange: setModelId }),
             ),
             h('div', { className: `${CN}__field` },
               h('label', null, t('breakdownPreset')),
-              h(NativeSelect, { className: `${CN}__fullSelect`, value: preset, options: BREAKDOWN_PRESET_OPTIONS, disabled: running, ariaLabel: t('breakdownPreset'), onChange: setPreset }),
+              h(NativeSelect, { className: `${CN}__fullSelect`, value: preset, options: BREAKDOWN_PRESET_OPTIONS, disabled: submitting, ariaLabel: t('breakdownPreset'), onChange: setPreset }),
             ),
             h('div', { className: `${CN}__field` },
               h('label', null, t('videoInputMode')),
               h(NativeSelect, {
                 className: `${CN}__fullSelect`,
                 value: videoInputMode,
-                disabled: running,
+                disabled: submitting,
                 ariaLabel: t('videoInputMode'),
                 options: [
                   { value: 'auto', label: t('modeAuto') },
@@ -1806,18 +2115,19 @@ window.__ModuleLoader__.load({
           h('div', { className: `${CN}__formGrid3` },
             h('div', { className: `${CN}__field` },
               h('label', null, t('breakdownOutputDir')),
-              h('input', { type: 'text', value: outputDir, disabled: running, onChange: (e) => setOutputDir(e.target.value) }),
+              h('input', { type: 'text', value: outputDir, disabled: submitting, onChange: (e) => setOutputDir(e.target.value) }),
             ),
             h('div', { className: `${CN}__field` },
               h('label', null, t('breakdownFileName')),
-              h('input', { type: 'text', value: fileName, disabled: running, placeholder: t('breakdownFileNamePlaceholder'), onChange: (e) => setFileName(e.target.value) }),
+              h('input', { type: 'text', value: fileName, disabled: submitting || isBatchUpload, placeholder: t('breakdownFileNamePlaceholder'), onChange: (e) => setFileName(e.target.value) }),
+              isBatchUpload && h('span', { className: `${CN}__hint` }, '多选模式下每个视频按其文件名自动命名'),
             ),
             h('div', { className: `${CN}__field` },
               h('label', null, t('keyframeCount')),
               h(NativeSelect, {
                 className: `${CN}__fullSelect`,
                 value: keyframeCount,
-                disabled: running,
+                disabled: submitting,
                 ariaLabel: t('keyframeCount'),
                 options: ['8', '12', '16', '24'].map((n) => ({ value: n, label: `${n} 帧` })),
                 onChange: setKeyframeCount,
@@ -1826,10 +2136,11 @@ window.__ModuleLoader__.load({
           ),
           h('div', { className: `${CN}__field` },
             h('label', null, t('breakdownCustomPrompt')),
-            h('textarea', { rows: 2, value: customInstructions, disabled: running, placeholder: t('breakdownCustomPromptPlaceholder'), onChange: (e) => setCustomInstructions(e.target.value) }),
+            h('textarea', { rows: 2, value: customInstructions, disabled: submitting, placeholder: t('breakdownCustomPromptPlaceholder'), onChange: (e) => setCustomInstructions(e.target.value) }),
           ),
           error && h('p', { className: `${CN}__error`, role: 'alert' }, error),
-          running && h('div', { className: `${CN}__progressWrap` },
+          submitNotice && h('p', { className: `${CN}__success`, role: 'status' }, submitNotice),
+          submitting && h('div', { className: `${CN}__progressWrap` },
             h('span', { className: `${CN}__status` }, `${stageMsg} ${progress > 0 && progress < 100 ? `(${progress}%)` : ''}`),
             h('div', { className: `${CN}__progressBar` }, h('div', { className: `${CN}__progressFill`, style: { width: `${progress}%` } })),
           ),
@@ -1837,16 +2148,26 @@ window.__ModuleLoader__.load({
             h('button', {
               type: 'button',
               className: `${CN}__button ${CN}__buttonPrimary`,
-              disabled: running || models.length === 0,
+              disabled: submitting || models.length === 0,
               onClick: startBreakdown,
-            }, running ? t('analyzingVideo') : t('startBreakdown')),
-            running && h('button', {
+            }, submitting ? (stageMsg || t('submittingBreakdown')) : t('startBreakdown')),
+            submitting && h('button', {
               type: 'button',
               className: `${CN}__button ${CN}__buttonDangerGhost`,
               onClick: () => abortRef.current?.abort(),
-            }, t('stop')),
+            }, t('cancel')),
           ),
         ),
+        h(BackgroundJobsPanel, {
+          t,
+          title: t('breakdownJobsTitle'),
+          jobs: projectJobs,
+          nowTs,
+          onCancelJob,
+          onDismissJob,
+          onClearFinished: typeof onClearFinishedJobs === 'function' ? () => onClearFinishedJobs(activeProject.id, 'breakdown') : undefined,
+          onViewResult: viewJobResult,
+        }),
         items.length === 0
           ? h('div', { className: `${CN}__emptyCompact` }, h('p', null, t('breakdownEmpty')))
           : h('div', { className: `${CN}__split` },
@@ -1909,7 +2230,23 @@ window.__ModuleLoader__.load({
     // =========================================================================
     // TAB 4: STYLE DISTILLATION & SKILL BUILDER (风格提炼)
     // =========================================================================
-    function StyleSkillTab({ t, rpc, models, activeProject, onGoProjects, onUseSkillForScript, onCountsChanged }) {
+    function StyleSkillTab({
+      t,
+      rpc,
+      models,
+      activeProject,
+      jobs = [],
+      styleRevision = 0,
+      breakdownRevision = 0,
+      nowTs = Date.now(),
+      onJobStarted,
+      onCancelJob,
+      onDismissJob,
+      onClearFinishedJobs,
+      onGoProjects,
+      onUseSkillForScript,
+      onCountsChanged,
+    }) {
       const [breakdowns, setBreakdowns] = React.useState([])
       const [selectedDocIds, setSelectedDocIds] = React.useState([])
       const [uploadedDocs, setUploadedDocs] = React.useState([])
@@ -1920,12 +2257,36 @@ window.__ModuleLoader__.load({
       const [focus, setFocus] = React.useState('')
       const [modelId, setModelId] = React.useState('')
       const [exportToDsh, setExportToDsh] = React.useState(true)
-      const [running, setRunning] = React.useState(false)
+      const [submitting, setSubmitting] = React.useState(false)
       const [error, setError] = React.useState('')
       const [editMode, setEditMode] = React.useState(false)
       const [draftContent, setDraftContent] = React.useState('')
       const [notice, setNotice] = React.useState('')
-      const abortRef = React.useRef(null)
+
+      const loadStyleData = React.useCallback((selectAllBreakdowns = false) => {
+        if (!activeProject?.id) return
+        void Promise.all([
+          callRpc(rpc, 'listBreakdowns', { projectId: activeProject.id }),
+          callRpc(rpc, 'listSkills', { projectId: activeProject.id }),
+        ]).then(([bdRes, skRes]) => {
+          const bdList = bdRes.items || []
+          setBreakdowns(bdList)
+          if (selectAllBreakdowns) {
+            setSelectedDocIds(bdList.map((b) => b.id))
+          } else {
+            setSelectedDocIds((prev) => {
+              const valid = prev.filter((id) => bdList.some((b) => b.id === id))
+              return valid.length > 0 ? valid : bdList.map((b) => b.id)
+            })
+          }
+          const skList = skRes.items || []
+          const gList = skRes.globalItems || []
+          setSkills(skList)
+          setGlobalSkills(gList)
+          const first = skList[0] || gList[0] || null
+          setSelectedSkillId((prev) => ([...skList, ...gList].some((s) => s.id === prev) ? prev : (first?.id || '')))
+        }).catch((err) => setError(formatErrorMessage(t, err)))
+      }, [rpc, activeProject?.id, t])
 
       React.useEffect(() => {
         if (!activeProject?.id) return
@@ -1934,29 +2295,21 @@ window.__ModuleLoader__.load({
           || models[0]?.id
           || ''
         setModelId((prev) => (models.some((m) => m.id === prev) ? prev : preferred))
-        void Promise.all([
-          callRpc(rpc, 'listBreakdowns', { projectId: activeProject.id }),
-          callRpc(rpc, 'listSkills', { projectId: activeProject.id }),
-        ]).then(([bdRes, skRes]) => {
-          const bdList = bdRes.items || []
-          setBreakdowns(bdList)
-          setSelectedDocIds(bdList.map((b) => b.id))
-          const skList = skRes.items || []
-          const gList = skRes.globalItems || []
-          setSkills(skList)
-          setGlobalSkills(gList)
-          const first = skList[0] || gList[0] || null
-          setSelectedSkillId((prev) => ([...skList, ...gList].some((s) => s.id === prev) ? prev : (first?.id || '')))
-        }).catch((err) => setError(formatErrorMessage(t, err)))
-      }, [rpc, activeProject?.id, models, t])
+        loadStyleData(true)
+      }, [activeProject?.id, activeProject?.defaultModels?.text, models, loadStyleData])
 
-      React.useEffect(() => () => { abortRef.current?.abort() }, [])
+      React.useEffect(() => {
+        if (styleRevision > 0 || breakdownRevision > 0) loadStyleData(false)
+      }, [styleRevision, breakdownRevision, loadStyleData])
 
       if (!activeProject) return h(RequireProjectEmpty, { t, onGoProjects })
 
       const allSkills = [...skills, ...globalSkills]
       const activeSkill = allSkills.find((s) => s.id === selectedSkillId) || allSkills[0] || null
       const modelOptions = modelOptionsFor(models, ['text', 'multimodal'])
+      const projectJobs = Array.isArray(jobs)
+        ? jobs.filter((j) => j.projectId === activeProject.id && j.type === 'style')
+        : []
 
       const toggleDoc = (id) => {
         setSelectedDocIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
@@ -1975,19 +2328,17 @@ window.__ModuleLoader__.load({
       }
 
       const runDistill = () => {
-        if (running) return
+        if (submitting) return
         if (!modelId) { setError(t('noModelsHint')); return }
         if (!skillName.trim()) { setError('请先填写风格 Skill 名称。'); return }
         if (selectedDocIds.length === 0 && uploadedDocs.length === 0) {
           setError('请至少勾选一篇拉片文档或手动上传参考文档。')
           return
         }
-        const controller = new AbortController()
-        abortRef.current = controller
-        setRunning(true)
+        setSubmitting(true)
         setError('')
         setNotice('')
-        void callRpc(rpc, 'distillStyle', {
+        void callRpc(rpc, 'startStyleJob', {
           projectId: activeProject.id,
           modelId,
           skillName: skillName.trim(),
@@ -1995,16 +2346,31 @@ window.__ModuleLoader__.load({
           breakdownIds: selectedDocIds,
           uploadedDocs: uploadedDocs.map((d) => ({ title: d.title, content: d.content })),
           exportToDsh,
-        }, controller.signal)
-          .then((saved) => {
-            setSkills((prev) => [saved, ...prev.filter((s) => s.id !== saved.id)])
-            setSelectedSkillId(saved.id)
-            setEditMode(false)
-            setNotice(saved.exportedPath ? `已保存并导出至 ${saved.exportedPath}` : t('saved'))
-            onCountsChanged()
+        })
+          .then((job) => {
+            if (typeof onJobStarted === 'function') onJobStarted(job)
+            setNotice(t('styleSubmittedNotice'))
           })
-          .catch((err) => { if (!controller.signal.aborted) setError(formatErrorMessage(t, err)) })
-          .finally(() => { setRunning(false); abortRef.current = null })
+          .catch((err) => setError(formatErrorMessage(t, err)))
+          .finally(() => setSubmitting(false))
+      }
+
+      const viewStyleResult = (job) => {
+        const resultId = job?.result?.id
+        if (!resultId) return
+        if (allSkills.some((s) => s.id === resultId)) {
+          setSelectedSkillId(resultId)
+          setEditMode(false)
+          return
+        }
+        void callRpc(rpc, 'listSkills', { projectId: activeProject.id })
+          .then((skRes) => {
+            setSkills(skRes.items || [])
+            setGlobalSkills(skRes.globalItems || [])
+            setSelectedSkillId(resultId)
+            setEditMode(false)
+          })
+          .catch((err) => setError(formatErrorMessage(t, err)))
       }
 
       const saveSkillChanges = (forceExport = false) => {
@@ -2027,9 +2393,18 @@ window.__ModuleLoader__.load({
       const deleteSkillItem = (skill) => {
         if (skill.scope !== 'project') return
         void callRpc(rpc, 'deleteSkill', { projectId: activeProject.id, skillId: skill.id })
-          .then(() => {
+          .then((res) => {
             setSkills((prev) => prev.filter((s) => s.id !== skill.id))
-            if (selectedSkillId === skill.id) setSelectedSkillId('')
+            if (res?.deletedExportedPath) {
+              setGlobalSkills((prev) => prev.filter((g) => g.filePath !== res.deletedExportedPath && g.exportedPath !== res.deletedExportedPath))
+              setNotice(`已删除风格及关联 DSH Skill（${res.deletedExportedPath}）`)
+            } else {
+              setNotice('')
+            }
+            if (selectedSkillId === skill.id) {
+              setSelectedSkillId('')
+              setEditMode(false)
+            }
             onCountsChanged()
           })
           .catch((err) => setError(formatErrorMessage(t, err)))
@@ -2075,16 +2450,16 @@ window.__ModuleLoader__.load({
           h('div', { className: `${CN}__formGrid2` },
             h('div', { className: `${CN}__field` },
               h('label', null, `${t('skillNameLabel')} *`),
-              h('input', { type: 'text', value: skillName, disabled: running, placeholder: t('skillNamePlaceholder'), onChange: (e) => setSkillName(e.target.value) }),
+              h('input', { type: 'text', value: skillName, disabled: submitting, placeholder: t('skillNamePlaceholder'), onChange: (e) => setSkillName(e.target.value) }),
             ),
             h('div', { className: `${CN}__field` },
               h('label', null, t('selectModel')),
-              h(NativeSelect, { className: `${CN}__fullSelect`, value: modelId, options: modelOptions, disabled: running, ariaLabel: t('selectModel'), onChange: setModelId }),
+              h(NativeSelect, { className: `${CN}__fullSelect`, value: modelId, options: modelOptions, disabled: submitting, ariaLabel: t('selectModel'), onChange: setModelId }),
             ),
           ),
           h('div', { className: `${CN}__field` },
             h('label', null, t('styleFocusLabel')),
-            h('textarea', { rows: 2, value: focus, disabled: running, placeholder: t('styleFocusPlaceholder'), onChange: (e) => setFocus(e.target.value) }),
+            h('textarea', { rows: 2, value: focus, disabled: submitting, placeholder: t('styleFocusPlaceholder'), onChange: (e) => setFocus(e.target.value) }),
           ),
           h('label', { className: `${CN}__checkboxRow` },
             h('input', { type: 'checkbox', checked: exportToDsh, onChange: (e) => setExportToDsh(e.target.checked) }),
@@ -2093,10 +2468,19 @@ window.__ModuleLoader__.load({
           error && h('p', { className: `${CN}__error`, role: 'alert' }, error),
           notice && h('p', { className: `${CN}__success`, role: 'status' }, notice),
           h('div', { className: `${CN}__rowActions` },
-            h('button', { type: 'button', className: `${CN}__button ${CN}__buttonPrimary`, disabled: running || models.length === 0, onClick: runDistill }, running ? t('distilling') : t('startDistill')),
-            running && h('button', { type: 'button', className: `${CN}__button ${CN}__buttonDangerGhost`, onClick: () => abortRef.current?.abort() }, t('stop')),
+            h('button', { type: 'button', className: `${CN}__button ${CN}__buttonPrimary`, disabled: submitting || models.length === 0, onClick: runDistill }, submitting ? t('submittingTask') : t('startDistill')),
           ),
         ),
+        h(BackgroundJobsPanel, {
+          t,
+          title: t('styleJobsTitle'),
+          jobs: projectJobs,
+          nowTs,
+          onCancelJob,
+          onDismissJob,
+          onClearFinished: typeof onClearFinishedJobs === 'function' ? () => onClearFinishedJobs(activeProject.id, 'style') : undefined,
+          onViewResult: viewStyleResult,
+        }),
         allSkills.length === 0
           ? h('div', { className: `${CN}__emptyCompact` }, h('p', null, t('skillEmpty')))
           : h('div', { className: `${CN}__split` },
@@ -2132,7 +2516,12 @@ window.__ModuleLoader__.load({
                             h('button', { key: 'c', type: 'button', className: `${CN}__button ${CN}__buttonSm`, onClick: () => setEditMode(false) }, t('cancel')),
                             h('button', { key: 's', type: 'button', className: `${CN}__button ${CN}__buttonSm ${CN}__buttonPrimary`, onClick: () => saveSkillChanges(false) }, t('save')),
                           ],
-                      activeSkill.scope === 'project' && h('button', { type: 'button', className: `${CN}__button ${CN}__buttonSm ${CN}__buttonDangerGhost`, onClick: () => deleteSkillItem(activeSkill) }, t('delete')),
+                      activeSkill.scope === 'project' && h('button', {
+                        type: 'button',
+                        className: `${CN}__button ${CN}__buttonSm ${CN}__buttonDangerGhost`,
+                        title: activeSkill.exportedPath ? '将同时删除已导出的 DSH 全局 Skill' : undefined,
+                        onClick: () => deleteSkillItem(activeSkill),
+                      }, t('delete')),
                     ),
                   ),
                   editMode
@@ -2147,10 +2536,28 @@ window.__ModuleLoader__.load({
     // =========================================================================
     // TAB 5: SCRIPT WRITING (剧本创作)
     // =========================================================================
-    function ScriptTab({ t, rpc, models, activeProject, preselectedSkillId, onGoProjects, onSendToStoryboard, onCountsChanged }) {
+    function ScriptTab({
+      t,
+      rpc,
+      models,
+      activeProject,
+      preselectedSkillId,
+      jobs = [],
+      scriptRevision = 0,
+      styleRevision = 0,
+      nowTs = Date.now(),
+      onJobStarted,
+      onCancelJob,
+      onDismissJob,
+      onClearFinishedJobs,
+      onGoProjects,
+      onSendToStoryboard,
+      onCountsChanged,
+    }) {
       const [skills, setSkills] = React.useState([])
       const [scripts, setScripts] = React.useState([])
       const [selectedScriptId, setSelectedScriptId] = React.useState('')
+      const [scriptMode, setScriptMode] = React.useState('auto')
       const [skillId, setSkillId] = React.useState(preselectedSkillId || '')
       const [modelId, setModelId] = React.useState('')
       const [title, setTitle] = React.useState('')
@@ -2158,26 +2565,20 @@ window.__ModuleLoader__.load({
       const [targetDuration, setTargetDuration] = React.useState('')
       const [charactersHint, setCharactersHint] = React.useState('')
       const [extraRequirements, setExtraRequirements] = React.useState('')
-      const [running, setRunning] = React.useState(false)
-      const [revising, setRevising] = React.useState(false)
+      const [submitting, setSubmitting] = React.useState(false)
+      const [submittingRevise, setSubmittingRevise] = React.useState(false)
       const [reviseFeedback, setReviseFeedback] = React.useState('')
       const [editMode, setEditMode] = React.useState(false)
       const [draftContent, setDraftContent] = React.useState('')
       const [error, setError] = React.useState('')
       const [notice, setNotice] = React.useState('')
-      const abortRef = React.useRef(null)
 
       React.useEffect(() => {
         if (preselectedSkillId) setSkillId(preselectedSkillId)
       }, [preselectedSkillId])
 
-      React.useEffect(() => {
+      const loadScriptData = React.useCallback(() => {
         if (!activeProject?.id) return
-        const preferred = activeProject.defaultModels?.text
-          || models.find((m) => m.role === 'text' || m.role === 'multimodal')?.id
-          || models[0]?.id
-          || ''
-        setModelId((prev) => (models.some((m) => m.id === prev) ? prev : preferred))
         void Promise.all([
           callRpc(rpc, 'listSkills', { projectId: activeProject.id }),
           callRpc(rpc, 'listScripts', { projectId: activeProject.id }),
@@ -2188,9 +2589,21 @@ window.__ModuleLoader__.load({
           setScripts(scList)
           setSelectedScriptId((prev) => (scList.some((x) => x.id === prev) ? prev : (scList[0]?.id || '')))
         }).catch((err) => setError(formatErrorMessage(t, err)))
-      }, [rpc, activeProject?.id, models, t])
+      }, [rpc, activeProject?.id, t])
 
-      React.useEffect(() => () => { abortRef.current?.abort() }, [])
+      React.useEffect(() => {
+        if (!activeProject?.id) return
+        const preferred = activeProject.defaultModels?.text
+          || models.find((m) => m.role === 'text' || m.role === 'multimodal')?.id
+          || models[0]?.id
+          || ''
+        setModelId((prev) => (models.some((m) => m.id === prev) ? prev : preferred))
+        loadScriptData()
+      }, [activeProject?.id, activeProject?.defaultModels?.text, models, loadScriptData])
+
+      React.useEffect(() => {
+        if (scriptRevision > 0 || styleRevision > 0) loadScriptData()
+      }, [scriptRevision, styleRevision, loadScriptData])
 
       if (!activeProject) return h(RequireProjectEmpty, { t, onGoProjects })
 
@@ -2200,57 +2613,72 @@ window.__ModuleLoader__.load({
         { value: '', label: t('noSkillOption') },
         ...skills.map((s) => ({ value: s.id, label: `${s.name}${s.scope === 'global' ? ' [全局]' : ''}` })),
       ]
+      const projectJobs = Array.isArray(jobs)
+        ? jobs.filter((j) => j.projectId === activeProject.id && j.type === 'script')
+        : []
 
       const runGenerate = () => {
-        if (running) return
+        if (submitting) return
         if (!modelId) { setError(t('noModelsHint')); return }
-        if (!concept.trim()) { setError('请先填写你的故事构思或创意。'); return }
-        const controller = new AbortController()
-        abortRef.current = controller
-        setRunning(true)
+        const isAuto = scriptMode === 'auto'
+        if (!isAuto && !concept.trim()) { setError('请先填写你的故事构思或创意。'); return }
+        setSubmitting(true)
         setError('')
         setNotice('')
-        void callRpc(rpc, 'generateScript', {
+        void callRpc(rpc, 'startScriptJob', {
           projectId: activeProject.id,
           modelId,
           skillId,
-          title: title.trim(),
-          concept: concept.trim(),
-          targetDuration: targetDuration.trim(),
-          charactersHint: charactersHint.trim(),
+          autoMode: isAuto,
+          title: isAuto ? '' : title.trim(),
+          concept: isAuto ? '' : concept.trim(),
+          targetDuration: isAuto ? '' : targetDuration.trim(),
+          charactersHint: isAuto ? '' : charactersHint.trim(),
           extraRequirements: extraRequirements.trim(),
-        }, controller.signal)
-          .then((saved) => {
-            setScripts((prev) => [saved, ...prev.filter((s) => s.id !== saved.id)])
-            setSelectedScriptId(saved.id)
-            setEditMode(false)
-            setNotice(t('saved'))
-            onCountsChanged()
+        })
+          .then((job) => {
+            if (typeof onJobStarted === 'function') onJobStarted(job)
+            setNotice(t('scriptSubmittedNotice'))
           })
-          .catch((err) => { if (!controller.signal.aborted) setError(formatErrorMessage(t, err)) })
-          .finally(() => { setRunning(false); abortRef.current = null })
+          .catch((err) => setError(formatErrorMessage(t, err)))
+          .finally(() => setSubmitting(false))
       }
 
       const runRevise = () => {
-        if (!activeScript || revising || !reviseFeedback.trim() || !modelId) return
-        const controller = new AbortController()
-        abortRef.current = controller
-        setRevising(true)
+        if (!activeScript || submittingRevise || !reviseFeedback.trim() || !modelId) return
+        setSubmittingRevise(true)
         setError('')
-        void callRpc(rpc, 'reviseScript', {
+        setNotice('')
+        void callRpc(rpc, 'startReviseScriptJob', {
           projectId: activeProject.id,
           scriptId: activeScript.id,
           modelId,
           feedback: reviseFeedback.trim(),
-        }, controller.signal)
-          .then((updated) => {
-            setScripts((prev) => prev.map((s) => (s.id === updated.id ? updated : s)))
+        })
+          .then((job) => {
+            if (typeof onJobStarted === 'function') onJobStarted(job)
             setReviseFeedback('')
-            setEditMode(false)
-            setNotice('剧本已按修改意见更新。')
+            setNotice(t('reviseSubmittedNotice'))
           })
-          .catch((err) => { if (!controller.signal.aborted) setError(formatErrorMessage(t, err)) })
-          .finally(() => { setRevising(false); abortRef.current = null })
+          .catch((err) => setError(formatErrorMessage(t, err)))
+          .finally(() => setSubmittingRevise(false))
+      }
+
+      const viewScriptResult = (job) => {
+        const resultId = job?.result?.id
+        if (!resultId) return
+        if (scripts.some((s) => s.id === resultId)) {
+          setSelectedScriptId(resultId)
+          setEditMode(false)
+          return
+        }
+        void callRpc(rpc, 'listScripts', { projectId: activeProject.id })
+          .then((scRes) => {
+            setScripts(scRes.items || [])
+            setSelectedScriptId(resultId)
+            setEditMode(false)
+          })
+          .catch((err) => setError(formatErrorMessage(t, err)))
       }
 
       const saveManualScript = () => {
@@ -2288,45 +2716,61 @@ window.__ModuleLoader__.load({
           ),
         ),
         h('div', { className: `${CN}__panel` },
+          h('div', { className: `${CN}__segmented` },
+            h('button', { type: 'button', className: `${CN}__segBtn ${scriptMode === 'auto' ? 'is-active' : ''}`, onClick: () => setScriptMode('auto') }, t('scriptModeAuto')),
+            h('button', { type: 'button', className: `${CN}__segBtn ${scriptMode === 'custom' ? 'is-active' : ''}`, onClick: () => setScriptMode('custom') }, t('scriptModeCustom')),
+          ),
+          scriptMode === 'auto' && h('p', { className: `${CN}__hint` }, t('scriptAutoHint')),
           h('div', { className: `${CN}__formGrid3` },
             h('div', { className: `${CN}__field` },
               h('label', null, t('chooseSkill')),
-              h(NativeSelect, { className: `${CN}__fullSelect`, value: skillId, options: skillOptions, disabled: running, ariaLabel: t('chooseSkill'), onChange: setSkillId }),
+              h(NativeSelect, { className: `${CN}__fullSelect`, value: skillId, options: skillOptions, disabled: submitting, ariaLabel: t('chooseSkill'), onChange: setSkillId }),
             ),
             h('div', { className: `${CN}__field` },
               h('label', null, t('selectModel')),
-              h(NativeSelect, { className: `${CN}__fullSelect`, value: modelId, options: modelOptions, disabled: running, ariaLabel: t('selectModel'), onChange: setModelId }),
+              h(NativeSelect, { className: `${CN}__fullSelect`, value: modelId, options: modelOptions, disabled: submitting, ariaLabel: t('selectModel'), onChange: setModelId }),
             ),
-            h('div', { className: `${CN}__field` },
+            scriptMode === 'custom' && h('div', { className: `${CN}__field` },
               h('label', null, t('scriptDurationLabel')),
-              h('input', { type: 'text', value: targetDuration, disabled: running, placeholder: t('scriptDurationPlaceholder'), onChange: (e) => setTargetDuration(e.target.value) }),
+              h('input', { type: 'text', value: targetDuration, disabled: submitting, placeholder: t('scriptDurationPlaceholder'), onChange: (e) => setTargetDuration(e.target.value) }),
             ),
           ),
-          h('div', { className: `${CN}__formGrid2` },
-            h('div', { className: `${CN}__field` },
-              h('label', null, t('scriptNameLabel')),
-              h('input', { type: 'text', value: title, disabled: running, placeholder: t('scriptNamePlaceholder'), onChange: (e) => setTitle(e.target.value) }),
+          scriptMode === 'custom' && [
+            h('div', { key: 'row1', className: `${CN}__formGrid2` },
+              h('div', { className: `${CN}__field` },
+                h('label', null, t('scriptNameLabel')),
+                h('input', { type: 'text', value: title, disabled: submitting, placeholder: t('scriptNamePlaceholder'), onChange: (e) => setTitle(e.target.value) }),
+              ),
+              h('div', { className: `${CN}__field` },
+                h('label', null, t('scriptCharsHintLabel')),
+                h('input', { type: 'text', value: charactersHint, disabled: submitting, placeholder: t('scriptCharsHintPlaceholder'), onChange: (e) => setCharactersHint(e.target.value) }),
+              ),
             ),
-            h('div', { className: `${CN}__field` },
-              h('label', null, t('scriptCharsHintLabel')),
-              h('input', { type: 'text', value: charactersHint, disabled: running, placeholder: t('scriptCharsHintPlaceholder'), onChange: (e) => setCharactersHint(e.target.value) }),
+            h('div', { key: 'concept', className: `${CN}__field` },
+              h('label', null, `${t('scriptConceptLabel')} *`),
+              h('textarea', { rows: 3, value: concept, disabled: submitting, placeholder: t('scriptConceptPlaceholder'), onChange: (e) => setConcept(e.target.value) }),
             ),
-          ),
-          h('div', { className: `${CN}__field` },
-            h('label', null, `${t('scriptConceptLabel')} *`),
-            h('textarea', { rows: 3, value: concept, disabled: running, placeholder: t('scriptConceptPlaceholder'), onChange: (e) => setConcept(e.target.value) }),
-          ),
+          ],
           h('div', { className: `${CN}__field` },
             h('label', null, t('scriptExtraLabel')),
-            h('input', { type: 'text', value: extraRequirements, disabled: running, onChange: (e) => setExtraRequirements(e.target.value) }),
+            h('input', { type: 'text', value: extraRequirements, disabled: submitting, onChange: (e) => setExtraRequirements(e.target.value) }),
           ),
           error && h('p', { className: `${CN}__error`, role: 'alert' }, error),
           notice && h('p', { className: `${CN}__success`, role: 'status' }, notice),
           h('div', { className: `${CN}__rowActions` },
-            h('button', { type: 'button', className: `${CN}__button ${CN}__buttonPrimary`, disabled: running || models.length === 0, onClick: runGenerate }, running ? t('generatingScript') : t('generateScript')),
-            running && h('button', { type: 'button', className: `${CN}__button ${CN}__buttonDangerGhost`, onClick: () => abortRef.current?.abort() }, t('stop')),
+            h('button', { type: 'button', className: `${CN}__button ${CN}__buttonPrimary`, disabled: submitting || models.length === 0, onClick: runGenerate }, submitting ? t('submittingTask') : t('generateScript')),
           ),
         ),
+        h(BackgroundJobsPanel, {
+          t,
+          title: t('scriptJobsTitle'),
+          jobs: projectJobs,
+          nowTs,
+          onCancelJob,
+          onDismissJob,
+          onClearFinished: typeof onClearFinishedJobs === 'function' ? () => onClearFinishedJobs(activeProject.id, 'script') : undefined,
+          onViewResult: viewScriptResult,
+        }),
         scripts.length === 0
           ? h('div', { className: `${CN}__emptyCompact` }, h('p', null, t('scriptEmpty')))
           : h('div', { className: `${CN}__split` },
@@ -2366,15 +2810,15 @@ window.__ModuleLoader__.load({
                   ),
                   h('div', { className: `${CN}__reviseBar` },
                     h('input', {
-                      type: 'text', value: reviseFeedback, disabled: revising,
+                      type: 'text', value: reviseFeedback, disabled: submittingRevise,
                       placeholder: t('revisePlaceholder'),
                       onChange: (e) => setReviseFeedback(e.target.value),
                     }),
                     h('button', {
                       type: 'button', className: `${CN}__button ${CN}__buttonSm`,
-                      disabled: revising || !reviseFeedback.trim() || !modelId,
+                      disabled: submittingRevise || !reviseFeedback.trim() || !modelId,
                       onClick: runRevise,
-                    }, revising ? t('revising') : t('reviseBtn')),
+                    }, submittingRevise ? t('submittingTask') : t('reviseBtn')),
                   ),
                   editMode
                     ? h('textarea', { className: `${CN}__codeEditor`, rows: 20, value: draftContent, onChange: (e) => setDraftContent(e.target.value) })
@@ -2388,7 +2832,24 @@ window.__ModuleLoader__.load({
     // =========================================================================
     // TAB 6: SHOT BREAKDOWN (镜头拆分)
     // =========================================================================
-    function StoryboardTab({ t, rpc, models, activeProject, preselectedScriptId, onGoProjects, onSendToAssets, onCountsChanged }) {
+    function StoryboardTab({
+      t,
+      rpc,
+      models,
+      activeProject,
+      preselectedScriptId,
+      jobs = [],
+      storyboardRevision = 0,
+      scriptRevision = 0,
+      nowTs = Date.now(),
+      onJobStarted,
+      onCancelJob,
+      onDismissJob,
+      onClearFinishedJobs,
+      onGoProjects,
+      onSendToAssets,
+      onCountsChanged,
+    }) {
       const [scripts, setScripts] = React.useState([])
       const [storyboards, setStoryboards] = React.useState([])
       const [selectedSbId, setSelectedSbId] = React.useState('')
@@ -2398,23 +2859,17 @@ window.__ModuleLoader__.load({
       const [granularity, setGranularity] = React.useState('standard')
       const [extraRequirements, setExtraRequirements] = React.useState('')
       const [viewMode, setViewMode] = React.useState('cards') // 'cards' | 'markdown'
-      const [running, setRunning] = React.useState(false)
+      const [submitting, setSubmitting] = React.useState(false)
       const [error, setError] = React.useState('')
       const [notice, setNotice] = React.useState('')
       const [editingShots, setEditingShots] = React.useState(null)
-      const abortRef = React.useRef(null)
 
       React.useEffect(() => {
         if (preselectedScriptId) setScriptId(preselectedScriptId)
       }, [preselectedScriptId])
 
-      React.useEffect(() => {
+      const loadStoryboardData = React.useCallback(() => {
         if (!activeProject?.id) return
-        const preferred = activeProject.defaultModels?.text
-          || models.find((m) => m.role === 'text' || m.role === 'multimodal')?.id
-          || models[0]?.id
-          || ''
-        setModelId((prev) => (models.some((m) => m.id === prev) ? prev : preferred))
         void Promise.all([
           callRpc(rpc, 'listScripts', { projectId: activeProject.id }),
           callRpc(rpc, 'listStoryboards', { projectId: activeProject.id }),
@@ -2428,9 +2883,21 @@ window.__ModuleLoader__.load({
           setStoryboards(sbList)
           setSelectedSbId((prev) => (sbList.some((x) => x.id === prev) ? prev : (sbList[0]?.id || '')))
         }).catch((err) => setError(formatErrorMessage(t, err)))
-      }, [rpc, activeProject?.id, models, preselectedScriptId, t])
+      }, [rpc, activeProject?.id, preselectedScriptId, t])
 
-      React.useEffect(() => () => { abortRef.current?.abort() }, [])
+      React.useEffect(() => {
+        if (!activeProject?.id) return
+        const preferred = activeProject.defaultModels?.text
+          || models.find((m) => m.role === 'text' || m.role === 'multimodal')?.id
+          || models[0]?.id
+          || ''
+        setModelId((prev) => (models.some((m) => m.id === prev) ? prev : preferred))
+        loadStoryboardData()
+      }, [activeProject?.id, activeProject?.defaultModels?.text, models, loadStoryboardData])
+
+      React.useEffect(() => {
+        if (storyboardRevision > 0 || scriptRevision > 0) loadStoryboardData()
+      }, [storyboardRevision, scriptRevision, loadStoryboardData])
 
       if (!activeProject) return h(RequireProjectEmpty, { t, onGoProjects })
 
@@ -2441,34 +2908,49 @@ window.__ModuleLoader__.load({
         ...scripts.map((s) => ({ value: s.id, label: s.title })),
         { value: '__custom__', label: t('customScriptOption') },
       ]
+      const projectJobs = Array.isArray(jobs)
+        ? jobs.filter((j) => j.projectId === activeProject.id && j.type === 'storyboard')
+        : []
 
       const runGenerate = () => {
-        if (running) return
+        if (submitting) return
         if (!modelId) { setError(t('noModelsHint')); return }
         const useCustom = scriptId === '__custom__' || scripts.length === 0
         if (useCustom && !customScript.trim()) { setError('请先选择剧本或输入剧本文本。'); return }
-        const controller = new AbortController()
-        abortRef.current = controller
-        setRunning(true)
+        setSubmitting(true)
         setError('')
         setNotice('')
-        void callRpc(rpc, 'generateStoryboard', {
+        void callRpc(rpc, 'startStoryboardJob', {
           projectId: activeProject.id,
           modelId,
           scriptId: useCustom ? '' : scriptId,
           scriptContent: useCustom ? customScript : '',
           granularity,
           extraRequirements: extraRequirements.trim(),
-        }, controller.signal)
-          .then((saved) => {
-            setStoryboards((prev) => [saved, ...prev.filter((x) => x.id !== saved.id)])
-            setSelectedSbId(saved.id)
-            setEditingShots(null)
-            setNotice(`已拆分 ${saved.shots?.length || 0} 个镜头并保存至本地。`)
-            onCountsChanged()
+        })
+          .then((job) => {
+            if (typeof onJobStarted === 'function') onJobStarted(job)
+            setNotice(t('storyboardSubmittedNotice'))
           })
-          .catch((err) => { if (!controller.signal.aborted) setError(formatErrorMessage(t, err)) })
-          .finally(() => { setRunning(false); abortRef.current = null })
+          .catch((err) => setError(formatErrorMessage(t, err)))
+          .finally(() => setSubmitting(false))
+      }
+
+      const viewStoryboardResult = (job) => {
+        const resultId = job?.result?.id
+        if (!resultId) return
+        if (storyboards.some((x) => x.id === resultId)) {
+          setSelectedSbId(resultId)
+          setEditingShots(null)
+          return
+        }
+        void callRpc(rpc, 'listStoryboards', { projectId: activeProject.id })
+          .then((sbRes) => {
+            setStoryboards(sbRes.items || [])
+            setSelectedSbId(resultId)
+            setEditingShots(null)
+          })
+          .catch((err) => setError(formatErrorMessage(t, err)))
       }
 
       const updateShotField = (index, key, value) => {
@@ -2547,18 +3029,18 @@ window.__ModuleLoader__.load({
           h('div', { className: `${CN}__formGrid3` },
             h('div', { className: `${CN}__field` },
               h('label', null, t('chooseScript')),
-              h(NativeSelect, { className: `${CN}__fullSelect`, value: scriptId || '__custom__', options: scriptOptions, disabled: running, ariaLabel: t('chooseScript'), onChange: setScriptId }),
+              h(NativeSelect, { className: `${CN}__fullSelect`, value: scriptId || '__custom__', options: scriptOptions, disabled: submitting, ariaLabel: t('chooseScript'), onChange: setScriptId }),
             ),
             h('div', { className: `${CN}__field` },
               h('label', null, t('selectModel')),
-              h(NativeSelect, { className: `${CN}__fullSelect`, value: modelId, options: modelOptions, disabled: running, ariaLabel: t('selectModel'), onChange: setModelId }),
+              h(NativeSelect, { className: `${CN}__fullSelect`, value: modelId, options: modelOptions, disabled: submitting, ariaLabel: t('selectModel'), onChange: setModelId }),
             ),
             h('div', { className: `${CN}__field` },
               h('label', null, t('storyboardGranularity')),
               h(NativeSelect, {
                 className: `${CN}__fullSelect`,
                 value: granularity,
-                disabled: running,
+                disabled: submitting,
                 ariaLabel: t('storyboardGranularity'),
                 options: [
                   { value: 'standard', label: t('granularityStandard') },
@@ -2571,19 +3053,28 @@ window.__ModuleLoader__.load({
           ),
           (scriptId === '__custom__' || scripts.length === 0) && h('div', { className: `${CN}__field` },
             h('label', null, t('customScriptOption')),
-            h('textarea', { rows: 4, value: customScript, disabled: running, placeholder: '粘贴需要拆分镜头的剧本内容…', onChange: (e) => setCustomScript(e.target.value) }),
+            h('textarea', { rows: 4, value: customScript, disabled: submitting, placeholder: '粘贴需要拆分镜头的剧本内容…', onChange: (e) => setCustomScript(e.target.value) }),
           ),
           h('div', { className: `${CN}__field` },
             h('label', null, t('storyboardExtra')),
-            h('input', { type: 'text', value: extraRequirements, disabled: running, placeholder: '例如：强化特写情绪镜头、每个镜头不超过 4 秒…', onChange: (e) => setExtraRequirements(e.target.value) }),
+            h('input', { type: 'text', value: extraRequirements, disabled: submitting, placeholder: '例如：强化特写情绪镜头、每个镜头不超过 4 秒…', onChange: (e) => setExtraRequirements(e.target.value) }),
           ),
           error && h('p', { className: `${CN}__error`, role: 'alert' }, error),
           notice && h('p', { className: `${CN}__success`, role: 'status' }, notice),
           h('div', { className: `${CN}__rowActions` },
-            h('button', { type: 'button', className: `${CN}__button ${CN}__buttonPrimary`, disabled: running || models.length === 0, onClick: runGenerate }, running ? t('generatingStoryboard') : t('generateStoryboard')),
-            running && h('button', { type: 'button', className: `${CN}__button ${CN}__buttonDangerGhost`, onClick: () => abortRef.current?.abort() }, t('stop')),
+            h('button', { type: 'button', className: `${CN}__button ${CN}__buttonPrimary`, disabled: submitting || models.length === 0, onClick: runGenerate }, submitting ? t('submittingTask') : t('generateStoryboard')),
           ),
         ),
+        h(BackgroundJobsPanel, {
+          t,
+          title: t('storyboardJobsTitle'),
+          jobs: projectJobs,
+          nowTs,
+          onCancelJob,
+          onDismissJob,
+          onClearFinished: typeof onClearFinishedJobs === 'function' ? () => onClearFinishedJobs(activeProject.id, 'storyboard') : undefined,
+          onViewResult: viewStoryboardResult,
+        }),
         storyboards.length === 0
           ? h('div', { className: `${CN}__emptyCompact` }, h('p', null, t('storyboardEmpty')))
           : h('div', { className: `${CN}__split` },
@@ -2696,7 +3187,24 @@ window.__ModuleLoader__.load({
       }, h('img', { src, alt, className: `${CN}__assetThumbImg` }))
     }
 
-    function AssetsTab({ t, rpc, models, activeProject, preselectedRefs, onGoProjects, onCountsChanged }) {
+    function AssetsTab({
+      t,
+      rpc,
+      models,
+      activeProject,
+      preselectedRefs,
+      jobs = [],
+      assetsRevision = 0,
+      scriptRevision = 0,
+      storyboardRevision = 0,
+      nowTs = Date.now(),
+      onJobStarted,
+      onCancelJob,
+      onDismissJob,
+      onClearFinishedJobs,
+      onGoProjects,
+      onCountsChanged,
+    }) {
       const [scripts, setScripts] = React.useState([])
       const [storyboards, setStoryboards] = React.useState([])
       const [skills, setSkills] = React.useState([])
@@ -2711,9 +3219,9 @@ window.__ModuleLoader__.load({
       const [extractCats, setExtractCats] = React.useState(['character', 'turnaround', 'prop', 'scene'])
       const [extraRequirements, setExtraRequirements] = React.useState('')
       const [filterCat, setFilterCat] = React.useState('all')
-      const [extracting, setExtracting] = React.useState(false)
-      const [generatingIds, setGeneratingIds] = React.useState({})
-      const [batchState, setBatchState] = React.useState({ running: false, current: 0, total: 0 })
+      const [submittingExtract, setSubmittingExtract] = React.useState(false)
+      const [submittingIds, setSubmittingIds] = React.useState({})
+      const [submittingBatch, setSubmittingBatch] = React.useState(false)
       const [refSelection, setRefSelection] = React.useState({}) // assetId -> referenceAssetPath
       const [refUploads, setRefUploads] = React.useState({}) // assetId -> dataUrl
       const [imageCache, setImageCache] = React.useState({})
@@ -2721,7 +3229,6 @@ window.__ModuleLoader__.load({
       const [editModal, setEditModal] = React.useState({ open: false, asset: null })
       const [error, setError] = React.useState('')
       const [notice, setNotice] = React.useState('')
-      const abortRef = React.useRef(null)
 
       // Manual / edit modal fields
       const [edName, setEdName] = React.useState('')
@@ -2741,17 +3248,8 @@ window.__ModuleLoader__.load({
         if (preselectedRefs?.storyboardId) setStoryboardId(preselectedRefs.storyboardId)
       }, [preselectedRefs?.scriptId, preselectedRefs?.storyboardId])
 
-      React.useEffect(() => {
+      const loadAssetsData = React.useCallback(() => {
         if (!activeProject?.id) return
-        const defText = activeProject.defaultModels?.text
-          || models.find((m) => m.role === 'text' || m.role === 'multimodal')?.id
-          || models[0]?.id || ''
-        const defImg = activeProject.defaultModels?.image
-          || models.find((m) => m.role === 'image' || /image/.test(m.apiFormat || ''))?.id
-          || models[0]?.id || ''
-        setTextModelId((prev) => (models.some((m) => m.id === prev) ? prev : defText))
-        setImageModelId((prev) => (models.some((m) => m.id === prev) ? prev : defImg))
-
         void Promise.all([
           callRpc(rpc, 'listScripts', { projectId: activeProject.id }),
           callRpc(rpc, 'listStoryboards', { projectId: activeProject.id }),
@@ -2767,26 +3265,49 @@ window.__ModuleLoader__.load({
           if (!preselectedRefs?.scriptId && scList[0]) setScriptId((prev) => prev || scList[0].id)
           if (!preselectedRefs?.storyboardId && sbList[0]) setStoryboardId((prev) => prev || sbList[0].id)
         }).catch((err) => setError(formatErrorMessage(t, err)))
-      }, [rpc, activeProject?.id, models, preselectedRefs, t])
+      }, [rpc, activeProject?.id, preselectedRefs?.scriptId, preselectedRefs?.storyboardId, t])
 
-      React.useEffect(() => () => { abortRef.current?.abort() }, [])
+      React.useEffect(() => {
+        if (!activeProject?.id) return
+        const defText = activeProject.defaultModels?.text
+          || models.find((m) => m.role === 'text' || m.role === 'multimodal')?.id
+          || models[0]?.id || ''
+        const defImg = activeProject.defaultModels?.image
+          || models.find((m) => m.role === 'image' || /image/.test(m.apiFormat || ''))?.id
+          || models[0]?.id || ''
+        setTextModelId((prev) => (models.some((m) => m.id === prev) ? prev : defText))
+        setImageModelId((prev) => (models.some((m) => m.id === prev) ? prev : defImg))
+        loadAssetsData()
+      }, [activeProject?.id, activeProject?.defaultModels?.text, activeProject?.defaultModels?.image, models, loadAssetsData])
+
+      React.useEffect(() => {
+        if (assetsRevision > 0 || scriptRevision > 0 || storyboardRevision > 0) loadAssetsData()
+      }, [assetsRevision, scriptRevision, storyboardRevision, loadAssetsData])
 
       if (!activeProject) return h(RequireProjectEmpty, { t, onGoProjects })
+
+      const projectJobs = Array.isArray(jobs)
+        ? jobs.filter((j) => j.projectId === activeProject.id && j.type === 'assets')
+        : []
+      const activeAssetIds = new Set()
+      for (const job of projectJobs) {
+        if (job.status !== 'running') continue
+        if (job.meta?.assetId) activeAssetIds.add(job.meta.assetId)
+        if (job.meta?.currentAssetId) activeAssetIds.add(job.meta.currentAssetId)
+      }
 
       const toggleExtractCat = (cat) => {
         setExtractCats((prev) => (prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]))
       }
 
       const runExtractAssets = () => {
-        if (extracting) return
+        if (submittingExtract) return
         if (!textModelId) { setError(t('noModelsHint')); return }
         if (!scriptId && !storyboardId) { setError('请至少选择一篇剧本或一份镜头拆分。'); return }
-        const controller = new AbortController()
-        abortRef.current = controller
-        setExtracting(true)
+        setSubmittingExtract(true)
         setError('')
         setNotice('')
-        void callRpc(rpc, 'extractAssets', {
+        void callRpc(rpc, 'startExtractAssetsJob', {
           projectId: activeProject.id,
           modelId: textModelId,
           scriptId,
@@ -2794,14 +3315,13 @@ window.__ModuleLoader__.load({
           skillId,
           categories: extractCats,
           extraRequirements: extraRequirements.trim(),
-        }, controller.signal)
-          .then((res) => {
-            setAssets(res.items || [])
-            setNotice(`已提取并新增 ${res.addedCount} 项美术资产${res.artDirection ? ` · ${res.artDirection.slice(0, 80)}` : ''}`)
-            onCountsChanged()
+        })
+          .then((job) => {
+            if (typeof onJobStarted === 'function') onJobStarted(job)
+            setNotice(t('extractAssetsSubmittedNotice'))
           })
-          .catch((err) => { if (!controller.signal.aborted) setError(formatErrorMessage(t, err)) })
-          .finally(() => { setExtracting(false); abortRef.current = null })
+          .catch((err) => setError(formatErrorMessage(t, err)))
+          .finally(() => setSubmittingExtract(false))
       }
 
       const openEditModal = (asset = null) => {
@@ -2837,55 +3357,63 @@ window.__ModuleLoader__.load({
         }).catch((err) => setError(formatErrorMessage(t, err)))
       }
 
-      const generateSingle = async (asset, signal) => {
-        if (!imageModelId) { setError('请先选择生图模型。'); return false }
-        setGeneratingIds((prev) => ({ ...prev, [asset.id]: true }))
+      const generateSingle = (asset) => {
+        if (!imageModelId) { setError('请先选择生图模型。'); return }
+        if (submittingIds[asset.id] || activeAssetIds.has(asset.id)) return
+        setSubmittingIds((prev) => ({ ...prev, [asset.id]: true }))
         setError('')
-        try {
-          const refPath = refSelection[asset.id] || ''
-          const refDataUrl = refUploads[asset.id] || ''
-          const res = await callRpc(rpc, 'generateAssetImage', {
-            projectId: activeProject.id,
-            assetId: asset.id,
-            modelId: imageModelId,
-            prompt: asset.prompt,
-            negativePrompt: asset.negativePrompt,
-            size,
-            quality,
-            aspectRatio: asset.aspectRatio,
-            referenceAssetPaths: refPath ? [refPath] : [],
-            referenceDataUrls: refDataUrl ? [refDataUrl] : [],
-          }, signal)
-          if (res.saved?.[0]?.filePath && res.previewDataUrl) {
-            cacheImage(res.saved[0].filePath, res.previewDataUrl)
-          }
-          setAssets((prev) => prev.map((a) => (a.id === asset.id ? res.asset : a)))
-          onCountsChanged()
-          return true
-        } catch (err) {
-          if (!signal?.aborted) setError(`${asset.name}：${formatErrorMessage(t, err)}`)
-          return false
-        } finally {
-          setGeneratingIds((prev) => ({ ...prev, [asset.id]: false }))
-        }
+        setNotice('')
+        const refPath = refSelection[asset.id] || ''
+        const refDataUrl = refUploads[asset.id] || ''
+        void callRpc(rpc, 'startGenerateAssetImageJob', {
+          projectId: activeProject.id,
+          assetId: asset.id,
+          modelId: imageModelId,
+          prompt: asset.prompt,
+          negativePrompt: asset.negativePrompt,
+          size,
+          quality,
+          aspectRatio: asset.aspectRatio,
+          referenceAssetPaths: refPath ? [refPath] : [],
+          referenceDataUrls: refDataUrl ? [refDataUrl] : [],
+        })
+          .then((job) => {
+            if (typeof onJobStarted === 'function') onJobStarted(job)
+            setNotice(t('genImageSubmittedNotice'))
+          })
+          .catch((err) => setError(`${asset.name}：${formatErrorMessage(t, err)}`))
+          .finally(() => setSubmittingIds((prev) => ({ ...prev, [asset.id]: false })))
       }
 
       const runBatchGenerate = () => {
-        if (batchState.running) return
+        if (submittingBatch) return
+        if (!imageModelId) { setError('请先选择生图模型。'); return }
         const pending = filteredAssets.filter((a) => (!a.images || a.images.length === 0) && a.prompt)
         if (pending.length === 0) { setNotice('当前筛选下没有待出图的资产项。'); return }
-        const controller = new AbortController()
-        abortRef.current = controller
-        setBatchState({ running: true, current: 0, total: pending.length })
-        void (async () => {
-          for (let i = 0; i < pending.length; i += 1) {
-            if (controller.signal.aborted) break
-            setBatchState({ running: true, current: i + 1, total: pending.length })
-            await generateSingle(pending[i], controller.signal)
-          }
-          setBatchState({ running: false, current: 0, total: 0 })
-          abortRef.current = null
-        })()
+        setSubmittingBatch(true)
+        setError('')
+        setNotice('')
+        const refSelectionsPayload = {}
+        const refDataUrlsPayload = {}
+        for (const a of pending) {
+          if (refSelection[a.id]) refSelectionsPayload[a.id] = refSelection[a.id]
+          if (refUploads[a.id]) refDataUrlsPayload[a.id] = refUploads[a.id]
+        }
+        void callRpc(rpc, 'startBatchGenerateAssetsJob', {
+          projectId: activeProject.id,
+          modelId: imageModelId,
+          assetIds: pending.map((a) => a.id),
+          size,
+          quality,
+          refSelections: refSelectionsPayload,
+          refDataUrls: refDataUrlsPayload,
+        })
+          .then((job) => {
+            if (typeof onJobStarted === 'function') onJobStarted(job)
+            setNotice(t('batchGenSubmittedNotice'))
+          })
+          .catch((err) => setError(formatErrorMessage(t, err)))
+          .finally(() => setSubmittingBatch(false))
       }
 
       const deleteAssetItem = (asset) => {
@@ -3029,22 +3557,26 @@ window.__ModuleLoader__.load({
             h('button', {
               type: 'button',
               className: `${CN}__button ${CN}__buttonPrimary`,
-              disabled: extracting || models.length === 0,
+              disabled: submittingExtract || models.length === 0,
               onClick: runExtractAssets,
-            }, extracting ? t('extractingAssets') : t('extractAssetsBtn')),
+            }, submittingExtract ? t('submittingTask') : t('extractAssetsBtn')),
             h('button', {
               type: 'button',
               className: `${CN}__button`,
-              disabled: batchState.running || assets.length === 0 || !imageModelId,
+              disabled: submittingBatch || assets.length === 0 || !imageModelId,
               onClick: runBatchGenerate,
-            }, batchState.running ? `${t('batchGenerating')} (${batchState.current}/${batchState.total})…` : t('batchGenerate')),
-            (extracting || batchState.running) && h('button', {
-              type: 'button',
-              className: `${CN}__button ${CN}__buttonDangerGhost`,
-              onClick: () => abortRef.current?.abort(),
-            }, t('stop')),
+            }, submittingBatch ? t('submittingTask') : t('batchGenerate')),
           ),
         ),
+        h(BackgroundJobsPanel, {
+          t,
+          title: t('assetsJobsTitle'),
+          jobs: projectJobs,
+          nowTs,
+          onCancelJob,
+          onDismissJob,
+          onClearFinished: typeof onClearFinishedJobs === 'function' ? () => onClearFinishedJobs(activeProject.id, 'assets') : undefined,
+        }),
         // Category Filter Bar
         h('div', { className: `${CN}__filterTabs` }, allCatTabs.map((tab) =>
           h('button', {
@@ -3058,7 +3590,7 @@ window.__ModuleLoader__.load({
           ? h('div', { className: `${CN}__emptyCompact` }, h('p', null, t('assetsEmpty')))
           : h('div', { className: `${CN}__assetGrid` }, filteredAssets.map((asset) => {
               const latestImg = Array.isArray(asset.images) && asset.images.length > 0 ? asset.images[0] : null
-              const isGen = Boolean(generatingIds[asset.id])
+              const isGen = Boolean(submittingIds[asset.id]) || activeAssetIds.has(asset.id)
               return h('div', { key: asset.id, className: `${CN}__assetCard` },
                 h('div', { className: `${CN}__assetMedia` },
                   latestImg
@@ -3071,7 +3603,7 @@ window.__ModuleLoader__.load({
                         onCache: cacheImage,
                         onZoom: (src, alt) => setLightbox({ open: true, src, alt }),
                       })
-                    : h('div', { className: `${CN}__assetThumbPlaceholder` }, isGen ? t('generatingImg') : '待生成图片'),
+                    : h('div', { className: `${CN}__assetThumbPlaceholder` }, isGen ? t('jobRunningBg') : '待生成图片'),
                 ),
                 h('div', { className: `${CN}__assetBody` },
                   h('div', { className: `${CN}__cardTitleRow` },
@@ -3111,8 +3643,8 @@ window.__ModuleLoader__.load({
                       type: 'button',
                       className: `${CN}__button ${CN}__buttonSm ${CN}__buttonPrimary`,
                       disabled: isGen || !imageModelId,
-                      onClick: () => { void generateSingle(asset) },
-                    }, isGen ? t('generatingImg') : (latestImg ? t('regenerateOne') : t('generateOne'))),
+                      onClick: () => generateSingle(asset),
+                    }, isGen ? t('jobRunningBg') : (latestImg ? t('regenerateOne') : t('generateOne'))),
                     h('button', { type: 'button', className: `${CN}__button ${CN}__buttonSm`, onClick: () => openEditModal(asset) }, t('edit')),
                     h('button', { type: 'button', className: `${CN}__button ${CN}__buttonSm ${CN}__buttonDangerGhost`, onClick: () => deleteAssetItem(asset) }, t('delete')),
                   ),
@@ -3208,6 +3740,11 @@ window.__ModuleLoader__.load({
       const [preselectedSkillId, setPreselectedSkillId] = React.useState('')
       const [preselectedScriptId, setPreselectedScriptId] = React.useState('')
       const [preselectedAssetRefs, setPreselectedAssetRefs] = React.useState({ scriptId: '', storyboardId: '' })
+      const [jobs, setJobs] = React.useState([])
+      const [jobRevisions, setJobRevisions] = React.useState({ breakdown: 0, style: 0, script: 0, storyboard: 0, assets: 0 })
+      const [nowTs, setNowTs] = React.useState(() => Date.now())
+      const prevJobStateRef = React.useRef(new Map())
+      const activeProjectIdRef = React.useRef('')
 
       const loadProjects = React.useCallback((selectIdAfter) => {
         if (!rpc) {
@@ -3234,9 +3771,101 @@ window.__ModuleLoader__.load({
           })
       }, [rpc, snapshot.value?.selectedProjectId, t])
 
+      const refreshJobs = React.useCallback(() => {
+        if (!rpc) return
+        void callRpc(rpc, 'listJobs', {})
+          .then((res) => {
+            const list = Array.isArray(res?.jobs) ? res.jobs : []
+            const prevMap = prevJobStateRef.current
+            const changedTypes = new Set()
+            for (const job of list) {
+              const jobType = job.type || 'breakdown'
+              const prev = prevMap.get(job.id)
+              const completedCount = Number(job.meta?.completedCount) || 0
+              if (prev?.status === 'running' && job.status === 'completed') {
+                changedTypes.add(jobType)
+              } else if (jobType === 'assets' && prev && completedCount > (prev.completedCount || 0)) {
+                changedTypes.add('assets')
+              }
+            }
+            const nextMap = new Map()
+            for (const job of list) {
+              nextMap.set(job.id, { status: job.status, completedCount: Number(job.meta?.completedCount) || 0 })
+            }
+            prevJobStateRef.current = nextMap
+            setJobs(list)
+            setNowTs(Date.now())
+            if (changedTypes.size > 0) {
+              setJobRevisions((prev) => {
+                const next = { ...prev }
+                for (const tp of changedTypes) next[tp] = (next[tp] || 0) + 1
+                return next
+              })
+              loadProjects(activeProjectIdRef.current || undefined)
+            }
+          })
+          .catch(() => {})
+      }, [rpc, loadProjects])
+
       React.useEffect(() => {
         loadProjects()
-      }, [loadProjects])
+        refreshJobs()
+      }, [loadProjects, refreshJobs])
+
+      const runningJobs = jobs.filter((j) => j.status === 'running')
+      const runningCount = runningJobs.length
+
+      React.useEffect(() => {
+        if (runningCount === 0) return undefined
+        const pollTimer = setInterval(() => { refreshJobs() }, 2000)
+        const tickTimer = setInterval(() => { setNowTs(Date.now()) }, 1000)
+        return () => {
+          clearInterval(pollTimer)
+          clearInterval(tickTimer)
+        }
+      }, [runningCount, refreshJobs])
+
+      const handleJobStarted = React.useCallback((job) => {
+        if (!job?.id) return
+        prevJobStateRef.current.set(job.id, { status: job.status, completedCount: Number(job.meta?.completedCount) || 0 })
+        setJobs((prev) => [job, ...prev.filter((item) => item.id !== job.id)])
+        setNowTs(Date.now())
+      }, [])
+
+      const handleCancelJob = React.useCallback((jobId) => {
+        if (!rpc || !jobId) return
+        void callRpc(rpc, 'cancelJob', { jobId })
+          .then((updated) => {
+            if (!updated?.id) return
+            prevJobStateRef.current.set(updated.id, { status: updated.status, completedCount: Number(updated.meta?.completedCount) || 0 })
+            setJobs((prev) => prev.map((item) => (item.id === updated.id ? updated : item)))
+          })
+          .catch(() => {})
+      }, [rpc])
+
+      const handleDismissJob = React.useCallback((jobId) => {
+        if (!rpc || !jobId) return
+        void callRpc(rpc, 'dismissJob', { jobId })
+          .then(() => {
+            prevJobStateRef.current.delete(jobId)
+            setJobs((prev) => prev.filter((item) => item.id !== jobId))
+          })
+          .catch(() => {})
+      }, [rpc])
+
+      const handleClearFinishedJobs = React.useCallback((projectId, type = '') => {
+        if (!rpc) return
+        void callRpc(rpc, 'dismissJob', { projectId: projectId || '', type: type || '' })
+          .then(() => {
+            setJobs((prev) => prev.filter((item) => {
+              if (item.status === 'running') return true
+              const sameProject = !projectId || item.projectId === projectId
+              const sameType = !type || (item.type || 'breakdown') === type
+              return !(sameProject && sameType)
+            }))
+          })
+          .catch(() => {})
+      }, [rpc])
 
       const selectProject = (id) => {
         setSelectedProjectId(id)
@@ -3246,6 +3875,28 @@ window.__ModuleLoader__.load({
       }
 
       const activeProject = projectsState.projects.find((p) => p.id === selectedProjectId) || projectsState.projects[0] || null
+      activeProjectIdRef.current = activeProject?.id || ''
+
+      const runningCountByType = {}
+      for (const job of runningJobs) {
+        const tp = job.type || 'breakdown'
+        runningCountByType[tp] = (runningCountByType[tp] || 0) + 1
+      }
+      const distinctRunningTypes = Object.keys(runningCountByType)
+      const runningPillTargetTab = distinctRunningTypes.length === 1
+        ? distinctRunningTypes[0]
+        : ((runningJobs[0]?.type) || 'breakdown')
+      const runningPillLabel = (() => {
+        if (distinctRunningTypes.length === 1) {
+          const only = distinctRunningTypes[0]
+          if (only === 'breakdown') return `${t('breakdownRunningBadge')} (${runningCount})`
+          if (only === 'style') return `${t('styleRunningBadge')} (${runningCount})`
+          if (only === 'script') return `${t('scriptRunningBadge')} (${runningCount})`
+          if (only === 'storyboard') return `${t('storyboardRunningBadge')} (${runningCount})`
+          if (only === 'assets') return `${t('assetsRunningBadge')} (${runningCount})`
+        }
+        return `${t('bgTasksRunningBadge')} (${runningCount})`
+      })()
 
       const tabs = [
         { id: 'models', label: t('tabModels') },
@@ -3268,6 +3919,14 @@ window.__ModuleLoader__.load({
               h('p', { className: `${CN}__subtitle` }, t('subtitle')),
             ),
             h('div', { className: `${CN}__headerTools` },
+              runningCount > 0 && h('button', {
+                type: 'button',
+                className: `${CN}__jobPill`,
+                onClick: () => setActiveTab(runningPillTargetTab),
+              },
+                h('span', { className: `${CN}__pulseDot`, 'aria-hidden': true }),
+                h('span', null, runningPillLabel),
+              ),
               projectsState.projects.length > 0 && h(NativeSelect, {
                 className: `${CN}__projectSelect`,
                 value: activeProject?.id || '',
@@ -3287,7 +3946,9 @@ window.__ModuleLoader__.load({
               'aria-selected': activeTab === tab.id,
               className: `${CN}__tab ${activeTab === tab.id ? 'is-active' : ''}`,
               onClick: () => setActiveTab(tab.id),
-            }, tab.label))),
+            },
+            tab.label,
+            runningCountByType[tab.id] > 0 && h('span', { className: `${CN}__pulseDot`, 'aria-hidden': true })))),
           snapshot.status === 'loading' && h('p', { className: `${CN}__status`, role: 'status' }, t('loadingConfig')),
           snapshot.status === 'unavailable' && h('p', { className: `${CN}__error`, role: 'alert' }, t('configUnavailable')),
           snapshot.status === 'ready' && !snapshot.writable && h('p', { className: `${CN}__warning`, role: 'note' }, t('configReadonly')),
@@ -3305,6 +3966,13 @@ window.__ModuleLoader__.load({
             }),
             activeTab === 'breakdown' && h(BreakdownTab, {
               t, rpc, models, activeProject,
+              breakdownJobs: jobs,
+              breakdownRevision: jobRevisions.breakdown,
+              nowTs,
+              onJobStarted: handleJobStarted,
+              onCancelJob: handleCancelJob,
+              onDismissJob: handleDismissJob,
+              onClearFinishedJobs: handleClearFinishedJobs,
               onGoProjects: () => setActiveTab('projects'),
               onGoModels: () => setActiveTab('models'),
               onNextToStyle: () => setActiveTab('style'),
@@ -3312,6 +3980,14 @@ window.__ModuleLoader__.load({
             }),
             activeTab === 'style' && h(StyleSkillTab, {
               t, rpc, models, activeProject,
+              jobs,
+              styleRevision: jobRevisions.style,
+              breakdownRevision: jobRevisions.breakdown,
+              nowTs,
+              onJobStarted: handleJobStarted,
+              onCancelJob: handleCancelJob,
+              onDismissJob: handleDismissJob,
+              onClearFinishedJobs: handleClearFinishedJobs,
               onGoProjects: () => setActiveTab('projects'),
               onUseSkillForScript: (skId) => { setPreselectedSkillId(skId); setActiveTab('script') },
               onCountsChanged: () => loadProjects(activeProject?.id),
@@ -3319,6 +3995,14 @@ window.__ModuleLoader__.load({
             activeTab === 'script' && h(ScriptTab, {
               t, rpc, models, activeProject,
               preselectedSkillId,
+              jobs,
+              scriptRevision: jobRevisions.script,
+              styleRevision: jobRevisions.style,
+              nowTs,
+              onJobStarted: handleJobStarted,
+              onCancelJob: handleCancelJob,
+              onDismissJob: handleDismissJob,
+              onClearFinishedJobs: handleClearFinishedJobs,
               onGoProjects: () => setActiveTab('projects'),
               onSendToStoryboard: (scId) => { setPreselectedScriptId(scId); setActiveTab('storyboard') },
               onCountsChanged: () => loadProjects(activeProject?.id),
@@ -3326,6 +4010,14 @@ window.__ModuleLoader__.load({
             activeTab === 'storyboard' && h(StoryboardTab, {
               t, rpc, models, activeProject,
               preselectedScriptId,
+              jobs,
+              storyboardRevision: jobRevisions.storyboard,
+              scriptRevision: jobRevisions.script,
+              nowTs,
+              onJobStarted: handleJobStarted,
+              onCancelJob: handleCancelJob,
+              onDismissJob: handleDismissJob,
+              onClearFinishedJobs: handleClearFinishedJobs,
               onGoProjects: () => setActiveTab('projects'),
               onSendToAssets: (refs) => { setPreselectedAssetRefs(refs); setActiveTab('assets') },
               onCountsChanged: () => loadProjects(activeProject?.id),
@@ -3333,6 +4025,15 @@ window.__ModuleLoader__.load({
             activeTab === 'assets' && h(AssetsTab, {
               t, rpc, models, activeProject,
               preselectedRefs: preselectedAssetRefs,
+              jobs,
+              assetsRevision: jobRevisions.assets,
+              scriptRevision: jobRevisions.script,
+              storyboardRevision: jobRevisions.storyboard,
+              nowTs,
+              onJobStarted: handleJobStarted,
+              onCancelJob: handleCancelJob,
+              onDismissJob: handleDismissJob,
+              onClearFinishedJobs: handleClearFinishedJobs,
               onGoProjects: () => setActiveTab('projects'),
               onCountsChanged: () => loadProjects(activeProject?.id),
             }),
@@ -3350,7 +4051,7 @@ window.__ModuleLoader__.load({
 .${CN}__headerTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .${CN}__projectSelect{min-width:170px;max-width:260px}
 .${CN}__tabs{flex:none;display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;border-bottom:0.5px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l3))}
-.${CN}__tab{flex:none;height:32px;padding:0 12px;border:0.5px solid transparent;border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.${CN}__tab{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0.5px solid transparent;border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
 .${CN}__tab:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
 .${CN}__tab.is-active{border-color:var(--dsw-alias-state-business-primary);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-state-business-primary)}
 .${CN}__body{flex:1;min-height:0;overflow-y:auto;padding-right:2px}
@@ -3411,6 +4112,16 @@ window.__ModuleLoader__.load({
 .${CN}__badge{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border:0.5px solid var(--dsw-alias-border-l3);border-radius:999px;font-size:11px;color:var(--dsw-alias-label-secondary)}
 .${CN}__badgeActive{border-color:var(--dsw-alias-state-business-primary);color:var(--dsw-alias-state-business-primary)}
 .${CN}__badgeDone{border-color:var(--dsw-alias-state-success-primary);color:var(--dsw-alias-state-success-primary)}
+.${CN}__badgeError{border-color:var(--dsw-alias-state-error-primary);color:var(--dsw-alias-state-error-primary)}
+.${CN}__jobPill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:0.5px solid var(--dsw-alias-state-business-primary);border-radius:999px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-state-business-primary);font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.${CN}__jobPill:hover{background:var(--dsw-alias-interactive-bg-hover)}
+.${CN}__pulseDot{width:7px;height:7px;border-radius:50%;background:var(--dsw-alias-state-business-primary);flex:none;animation:${CN}-pulse 1.4s ease-in-out infinite}
+@keyframes ${CN}-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+.${CN}__jobList{display:flex;flex-direction:column;gap:8px}
+.${CN}__jobRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:10px 12px;border:0.5px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l3));border-radius:10px;background:var(--dsw-alias-bg-base)}
+.${CN}__jobRow.is-running{border-color:var(--dsw-alias-state-business-primary)}
+.${CN}__jobMain{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.${CN}__jobMeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12px;color:var(--dsw-alias-label-secondary)}
 .${CN}__rowActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .${CN}__rowBetween{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .${CN}__chips{display:flex;flex-wrap:wrap;gap:6px}

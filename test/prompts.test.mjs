@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   buildBreakdownPrompts,
+  buildScriptPrompts,
+  buildShotBreakdownPrompts,
   buildStyleDistillPrompts,
   ensureSkillFrontmatter,
   parseAssetPlanResponse,
@@ -20,6 +22,39 @@ test('buildBreakdownPrompts includes frame timestamps and custom instructions', 
   assert.ok(userPrompt.includes('hook-demo.mp4'))
   assert.ok(userPrompt.includes('00:01, 00:05'))
   assert.ok(userPrompt.includes('重点关注开头3秒反转'))
+})
+
+test('buildBreakdownPrompts analyzes visual style and cinematographic tone across overview, shot table, and dedicated section', () => {
+  const { systemPrompt, userPrompt } = buildBreakdownPrompts({
+    preset: 'film',
+    videoName: 'noir-rain.mp4',
+  })
+  assert.ok(systemPrompt.includes('视觉风格'))
+  assert.ok(systemPrompt.includes('影调体系'))
+  assert.ok(userPrompt.includes('整体风格与影调速写'))
+  assert.ok(userPrompt.includes('风格与影调/光影'))
+  assert.ok(userPrompt.includes('## 4. 风格与影调专项分析'))
+  assert.ok(userPrompt.includes('明暗影调与光比'))
+  assert.ok(userPrompt.includes('色彩与调色方案'))
+  assert.ok(userPrompt.includes('影调与风格的叙事演变'))
+})
+
+test('series-form guidance appears in breakdown, distill, script, and storyboard prompts', () => {
+  const breakdown = buildBreakdownPrompts({ preset: 'short-drama', videoName: 'ep1.mp4' })
+  assert.ok(breakdown.systemPrompt.includes('生活剧日更连载'))
+  assert.ok(breakdown.userPrompt.includes('作品形态判定'))
+  assert.ok(breakdown.userPrompt.includes('连载规则'))
+
+  const distill = buildStyleDistillPrompts({ skillName: '日常风', documents: [{ title: 'd', content: 'c' }] })
+  assert.ok(distill.systemPrompt.includes('剧情短剧连载'))
+  assert.ok(distill.userPrompt.includes('作品形态与连载规则'))
+
+  const script = buildScriptPrompts({ concept: '测试构思' })
+  assert.ok(script.systemPrompt.includes('自动判定作品形态'))
+  assert.ok(script.userPrompt.includes('伏笔清单'))
+
+  const shots = buildShotBreakdownPrompts({ script: { title: 's', content: '剧本' } })
+  assert.ok(shots.userPrompt.includes('S02-01'))
 })
 
 test('ensureSkillFrontmatter prepends valid YAML frontmatter when missing', () => {

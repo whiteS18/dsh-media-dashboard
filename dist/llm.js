@@ -35,12 +35,20 @@ function isAbortError(error) {
 }
 
 function extractApiError(payload, status) {
+  const code = typeof payload?.error?.code === 'string' ? payload.error.code : ''
   const detail = typeof payload?.error === 'string'
     ? payload.error
     : payload?.error?.message ?? payload?.message ?? payload?.error?.status
-  return detail && String(detail).trim()
+  const raw = detail && String(detail).trim()
     ? String(detail).trim()
     : `模型接口返回错误 (HTTP ${status})`
+  // Volcengine Ark returns a raw English "ModelNotOpen" error. Translate it into
+  // an actionable hint: the account tied to the API key has not activated the
+  // model, which is the most common cause of failed requests with Ark.
+  if (code === 'ModelNotOpen' || /has not activated the model/i.test(raw)) {
+    return `${raw}（提示：当前 API Key 所属账号尚未在火山方舟控制台开通该模型。请确认控制台账号与 API Key 属于同一账号，并在「模型广场 → 开通管理」中开通对应模型；开通后通常需等待几分钟生效。）`
+  }
+  return raw
 }
 
 function decodeDataUrl(value) {
@@ -104,7 +112,8 @@ async function sleep(ms, signal) {
   })
 }
 
-async function uploadToGeminiFilesApi({ baseUrl, apiKey, videoPath, mimeType, signal, fetchImpl }) {
+async function uploadToGeminiFilesApi({ baseUrl, apiKey, videoPath, mimeType, signal, fetchImpl, onStage }) {
+  onStage?.('uploading-model', '正在上传视频至 Gemini Files API…')
   const fileBuffer = await readFile(videoPath)
   const displayName = basename(videoPath)
   const startUrl = geminiUploadBaseUrl(baseUrl)
@@ -160,6 +169,7 @@ async function uploadToGeminiFilesApi({ baseUrl, apiKey, videoPath, mimeType, si
   let attempts = 0
   while (fileMeta?.state === 'PROCESSING' && fileName && attempts < GEMINI_FILE_POLL_MAX_ATTEMPTS) {
     attempts += 1
+    onStage?.('processing-video', `Gemini 服务端正在解析视频（第 ${attempts} 次检查）…`)
     await sleep(GEMINI_FILE_POLL_INTERVAL_MS, signal)
     const statusUrl = `${trimSlash(baseUrl)}/${fileName}`
     const pollRes = await fetchImpl(statusUrl, {
@@ -175,6 +185,9 @@ async function uploadToGeminiFilesApi({ baseUrl, apiKey, videoPath, mimeType, si
   }
   if (fileMeta?.state === 'FAILED') {
     throw new Error('Gemini 服务端视频解析失败，请检查视频编码格式（推荐 H.264 MP4）。')
+  }
+  if (fileMeta?.state === 'PROCESSING') {
+    throw new Error('Gemini 服务端视频解析超时，请稍后重试或改用浏览器抽帧模式。')
   }
 
   const cleanup = async () => {
@@ -231,6 +244,7 @@ async function callOpenAiChat({
   maxTokens,
   signal,
   fetchImpl,
+  onStage,
 }) {
   const url = joinEndpoint(model.baseUrl, '/chat/completions')
   const messages = []
@@ -240,6 +254,7 @@ async function callOpenAiChat({
   const useNativeVideo = Boolean(video?.filePath) && (videoInputMode === 'native-video' || (!hasFrames && videoInputMode === 'auto'))
 
   if (useNativeVideo) {
+    onStage?.('preparing-video', '正在读取并编码视频文件…')
     const fileBuf = await readFile(video.filePath)
     const mime = video.mimeType || 'video/mp4'
     const dataUrl = `data:${mime};base64,${fileBuf.toString('base64')}`
@@ -280,6 +295,7 @@ async function callOpenAiChat({
     ...(typeof maxTokens === 'number' ? { max_tokens: maxTokens } : {}),
   }
 
+  onStage?.('analyzing', '正在等待模型返回结果（后台运行中）…')
   let response
   try {
     response = await fetchImpl(url, {
@@ -313,6 +329,7 @@ async function callGemini({
   maxTokens,
   signal,
   fetchImpl,
+  onStage,
 }) {
   const url = geminiEndpointUrl(model.baseUrl, model.modelName, 'generateContent')
   const parts = []
@@ -326,6 +343,7 @@ async function callGemini({
       const info = await stat(video.filePath)
       const mime = video.mimeType || 'video/mp4'
       if (info.size <= GEMINI_INLINE_LIMIT_BYTES) {
+        onStage?.('preparing-video', '正在读取并编码视频文件…')
         const buf = await readFile(video.filePath)
         parts.push({ inline_data: { mime_type: mime, data: buf.toString('base64') } })
       } else {
@@ -336,6 +354,7 @@ async function callGemini({
           mimeType: mime,
           signal,
           fetchImpl,
+          onStage,
         })
         uploadedCleanup = uploaded.cleanup
         parts.push({ file_data: { mime_type: uploaded.mimeType, file_uri: uploaded.fileUri } })
@@ -376,6 +395,7 @@ async function callGemini({
       return h
     }
 
+    onStage?.('analyzing', '正在等待 Gemini 返回结果（后台运行中）…')
     const googleHost = isGoogleGeminiHost(model.baseUrl)
     let response = await fetchImpl(url, {
       method: 'POST',
@@ -419,6 +439,7 @@ async function callAnthropic({
   maxTokens = 8192,
   signal,
   fetchImpl,
+  onStage,
 }) {
   const url = joinEndpoint(model.baseUrl, '/messages')
   const hasFrames = Array.isArray(frames) && frames.length > 0
@@ -455,6 +476,7 @@ async function callAnthropic({
     messages: [{ role: 'user', content }],
   }
 
+  onStage?.('analyzing', '正在等待模型返回结果（后台运行中）…')
   let response
   try {
     response = await fetchImpl(url, {
@@ -488,18 +510,19 @@ export async function callLlm({
   maxTokens,
   signal,
   fetchImpl = globalThis.fetch,
+  onStage,
 }) {
   if (!model || !model.baseUrl || !model.modelName) {
     throw new Error('模型配置不完整（缺少 Base URL 或 Model Name）。')
   }
   const format = String(model.apiFormat || 'openai-chat')
   if (format === 'gemini' || format === 'gemini-image') {
-    return callGemini({ model, apiKey, systemPrompt, userPrompt, video, frames, videoInputMode, temperature, maxTokens, signal, fetchImpl })
+    return callGemini({ model, apiKey, systemPrompt, userPrompt, video, frames, videoInputMode, temperature, maxTokens, signal, fetchImpl, onStage })
   }
   if (format === 'anthropic') {
-    return callAnthropic({ model, apiKey, systemPrompt, userPrompt, frames, temperature, maxTokens, signal, fetchImpl })
+    return callAnthropic({ model, apiKey, systemPrompt, userPrompt, frames, temperature, maxTokens, signal, fetchImpl, onStage })
   }
-  return callOpenAiChat({ model, apiKey, systemPrompt, userPrompt, video, frames, videoInputMode, temperature, maxTokens, signal, fetchImpl })
+  return callOpenAiChat({ model, apiKey, systemPrompt, userPrompt, video, frames, videoInputMode, temperature, maxTokens, signal, fetchImpl, onStage })
 }
 
 export async function testModelConnection({ model, apiKey = '', signal, fetchImpl = globalThis.fetch }) {
