@@ -298,15 +298,9 @@ test('full end-to-end 7-stage media pipeline over authenticated RPC without ever
   }
 })
 
-test('rejects unauthorized requests, invalid HTTP methods, and redacts leaked secrets from errors', async () => {
-  const unauth = await setupRpc({ connectionAvailable: false })
-  try {
-    const res = await unauth.exchange({ endpoint: 'listProjects' })
-    assert.equal(res.status, 401)
-  } finally {
-    await unauth.cleanup()
-  }
-
+test('rejects invalid HTTP methods and redacts leaked secrets from errors', async () => {
+  // Since DSH 0.2.2-rc.2 the WebServer owns admission: the route registers
+  // with auth 'required', so unauthenticated requests never reach the handler.
   const leaking = await setupRpc({
     async testModelConnection() {
       throw new Error(`Upstream denied key=${SECRET_KEY}`)

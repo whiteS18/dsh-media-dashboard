@@ -145,16 +145,10 @@ function readJsonBody(req, maxBytes) {
   })
 }
 
-async function serveRpc(req, res, connection, dispatch) {
-  const admission = connection.admit(req)
-  if ('rejection' in admission) {
-    if (!res.writableEnded) {
-      res.writeHead(admission.rejection)
-      res.end(admission.rejection === 401 ? 'unauthorized' : 'forbidden')
-    }
-    return
-  }
-
+// Since DSH 0.2.2-rc.2 the WebServer owns route admission itself (auth
+// defaults to 'required') and passes the admitted Peer as the trailing
+// handler argument; Connection.admit no longer exists there.
+async function serveRpc(req, res, connection, dispatch, peer) {
   let pathname
   try { pathname = new URL(req.url ?? '/', 'http://localhost').pathname }
   catch { pathname = '' }
@@ -194,7 +188,7 @@ async function serveRpc(req, res, connection, dispatch) {
   res.on('close', () => controller.abort())
   let result
   try {
-    result = await dispatch(endpoint, message.payload, controller.signal, admission.peer)
+    result = await dispatch(endpoint, message.payload, controller.signal, peer)
   } catch (error) {
     result = failure(error)
   }
@@ -1524,12 +1518,13 @@ export function registerMediaRpc(ctx, config = {}, deps = {}) {
   ctx.inject(['connection', 'webServer'], (scoped) => {
     const connection = scoped.get('connection')
     const webServer = scoped.get('webServer')
-    if (typeof connection?.admit !== 'function' || typeof webServer?.register !== 'function') return
+    if (typeof webServer?.register !== 'function') return
     scoped.effect(() => {
       const disposeRoute = webServer.register({
         kind: 'prefix',
         path: RPC_CHANNEL,
-        handler: (req, res) => serveRpc(req, res, connection, dispatch),
+        auth: 'required',
+        handler: (req, res, peer) => serveRpc(req, res, connection, dispatch, peer),
       })
       return () => {
         if (typeof disposeRoute === 'function') disposeRoute()
